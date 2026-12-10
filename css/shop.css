@@ -1,0 +1,160 @@
+/* ---------- shop storefront (js/shop.js stage()) ----------
+   Frosted panels on a stage tinted by the theme's own accent: a rotating spotlight, today's picks, kind tiles, quick filters,
+   your stuff, the wallet, and Capri climbing out of her frame. Tokens only, so all UI themes and light/dark skin it.
+   Layout follows the shop's own width (container queries on .shp), not the window: one column, then 4 columns, then the
+   spotlight takes the left column. Capri gets her own grid cell, so she never covers text or controls.
+   Card art (.mu, .ga-*, .ca, .ba, .aa, .pfbg), the catalogue (.shp-bar, .shp-grid, .shp-card) and the modals still live in app.css. */
+.shp{max-width:1400px;container-type:inline-size;grid-template-columns:minmax(0,1fr)} /* minmax: long nowrap labels must not widen the page */
+.shp-head h1{overflow-wrap:anywhere}
+
+/* the stage */
+.shp-stage{--pad:clamp(12px,2.2cqi,28px);--g:clamp(10px,1.4cqi,18px);position:relative;isolation:isolate;display:grid;gap:var(--g);padding:var(--pad);margin-bottom:calc(var(--g) + 30px);
+  grid-template-columns:minmax(0,1fr);grid-template-areas:"spot" "picks" "kinds" "quick" "mine" "wallet";
+  border-radius:calc(var(--r) + 10px);border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);
+  background:radial-gradient(80% 70% at 6% 0%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%),
+    radial-gradient(60% 80% at 100% 100%,color-mix(in srgb,var(--info) 26%,transparent),transparent 72%),
+    linear-gradient(165deg,color-mix(in srgb,var(--accent) 14%,var(--bg)),color-mix(in srgb,var(--info) 10%,var(--bg)))}
+.shp-stage::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(color-mix(in srgb,var(--text) 14%,transparent) 1px,transparent 1.3px) 0 0/22px 22px;
+  -webkit-mask:linear-gradient(170deg,#000,transparent 65%);mask:linear-gradient(170deg,#000,transparent 65%)}
+.shp-spot{grid-area:spot}.shp-picks{grid-area:picks}.shp-kinds{grid-area:kinds}.shp-quick{grid-area:quick}.shp-mine{grid-area:mine}.shp-wallet{grid-area:wallet}
+.shp-capri{grid-area:capri;display:none}
+.shp-stage>*{min-width:0}
+
+/* frosted panels (they are .card too, so a theme's own card border and shadow still win) */
+.shp .shp-glass{padding:clamp(12px,1.5cqi,18px);background:color-mix(in srgb,var(--panel) 70%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid color-mix(in srgb,var(--text) 13%,transparent);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 16%,transparent),0 18px 40px -26px color-mix(in srgb,var(--accent) 50%,#000)}
+.shp-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.shp-ph h2{font-size:clamp(15px,1.5cqi,19px);min-width:0;overflow-wrap:anywhere}
+.shp-desc{color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines,2);overflow:hidden;overflow-wrap:anywhere}
+.shp-thumb{position:relative;display:block;overflow:hidden;background:var(--panel2);isolation:isolate}
+.shp-thumb>:first-child{position:absolute;inset:0}
+.shp-pr{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.shp-pct{padding:2px 7px;border-radius:6px;font:700 11px var(--mono);background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.shp-pct.ok{background:color-mix(in srgb,var(--good) 20%,transparent);color:var(--good)}
+
+/* spotlight: big art, a vertical progress rail on its left edge (one segment per item), price and how close you are */
+.shp-stage .shp-spot.shp-glass{position:relative;padding-left:calc(clamp(12px,1.5cqi,18px) + 16px)}
+.shp-rail{position:absolute;left:5px;top:18px;bottom:18px;width:18px;display:flex;flex-direction:column;gap:6px}
+.shp-seg{position:relative;flex:1;min-height:16px;border-radius:9px}
+.shp-seg::before,.shp-seg i{content:'';position:absolute;left:50%;top:3px;bottom:3px;width:3px;margin-left:-1.5px;border-radius:3px}
+.shp-seg::before{background:color-mix(in srgb,var(--text) 18%,transparent);transition:background .2s}
+.shp-seg:hover::before{background:color-mix(in srgb,var(--text) 40%,transparent)}
+.shp-seg i{background:var(--accent);transform:scaleY(0);transform-origin:top}
+.shp-seg.on i{animation:shpfill 8s linear forwards}
+.shp-spot:is(:hover,:focus-within) .shp-seg.on i{animation-play-state:paused}
+.shp-spot-in{display:grid;gap:clamp(10px,1.4cqi,16px);height:100%;animation:shpswap .5s var(--out) both}
+.shp-spot-t{display:flex;flex-direction:column;gap:8px;min-width:0}
+.shp-tags{display:flex;flex-wrap:wrap;gap:6px}
+.shp-tags .pill{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shp-tags .pill.new{background:color-mix(in srgb,var(--good) 22%,var(--panel2))}.shp-tags .pill.popular{background:color-mix(in srgb,var(--fire) 24%,var(--panel2))}
+.shp-spot h2{font-size:clamp(20px,2.3cqi,30px);line-height:1.12;overflow-wrap:anywhere}
+.shp-spot .shp-desc{--lines:5;font-size:13.5px}
+.shp-spot-buy{margin-top:auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 14px;padding-top:6px}
+.shp-cost{display:grid;gap:7px;min-width:min(150px,100%)}
+.shp-spot .shp-price{font-size:clamp(18px,1.9cqi,24px)}
+.shp-meter{display:block;height:4px;border-radius:4px;background:color-mix(in srgb,var(--text) 14%,transparent);overflow:hidden}
+.shp-meter i{display:block;height:100%;background:var(--accent);transform:scaleX(var(--have));transform-origin:left;animation:shpmeter .9s var(--out) both .2s}
+.shp-spot-act{display:flex;flex-wrap:wrap;gap:8px}
+
+/* today's picks */
+.shp-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:var(--g)}
+.shp-pick{display:flex;flex-direction:column;gap:5px;min-width:0}
+.shp-stage .shp-pick.shp-glass{padding:clamp(8px,1cqi,12px)}
+.shp-pick .shp-art{aspect-ratio:4/3;margin-bottom:4px}
+.shp-crumb{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shp-crumb em{font-style:normal;font-weight:700;color:var(--accent)}
+.shp-pick h3{font-size:clamp(14px,1.3cqi,16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shp-pick .shp-desc{font-size:12.5px;line-height:1.4}
+.shp-stage .shp-pick .shp-foot{margin-top:auto;padding:4px 0 0;flex-wrap:wrap}
+
+/* kind tiles: a wash of one theme colour each, with a real item's art tilted in the corner */
+.shp-kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:var(--g)}
+.shp-kind{--tint:var(--accent);position:relative;overflow:hidden;display:flex;align-items:flex-end;min-height:clamp(72px,8cqi,104px);padding:12px 14px;border-radius:var(--r);text-align:left;color:var(--text);
+  background:linear-gradient(120deg,color-mix(in srgb,var(--tint) 38%,var(--panel)),color-mix(in srgb,var(--tint) 12%,var(--panel)) 70%);
+  border:1px solid color-mix(in srgb,var(--tint) 45%,transparent);transition:transform .25s var(--spring),box-shadow .25s}
+.shp-kind.k-game{--tint:var(--info)}.shp-kind.k-buddy{--tint:var(--fire)}
+.shp-kind:hover{transform:translateY(-3px);box-shadow:0 14px 26px -16px color-mix(in srgb,var(--tint) 70%,#000)}
+.shp-kind-t{position:relative;z-index:1;display:grid;max-width:62%;min-width:0}
+.shp-kind b{font:700 clamp(14px,1.45cqi,19px)/1.15 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shp-kind small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shp-kind .shp-thumb{position:absolute;right:-6%;top:12%;width:40%;aspect-ratio:16/10;border-radius:10px;transform:rotate(-7deg);box-shadow:0 10px 22px -10px rgb(0 0 0/.5);transition:transform .35s var(--spring)}
+.shp-kind:is(:hover,:focus-visible) .shp-thumb{transform:rotate(-2deg) translateY(-5px) scale(1.06)}
+
+/* quick filters and your stuff: app-icon tiles with a label */
+.shp-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(70px,100%),1fr));gap:10px 8px;align-content:center}
+.shp-q{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:4px 2px;border-radius:14px;color:var(--text)}
+.shp-q small{max-width:100%;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shp-ico{width:min(100%,62px);aspect-ratio:1;border-radius:28%;border:1px solid color-mix(in srgb,var(--text) 14%,transparent);box-shadow:0 8px 18px -10px rgb(0 0 0/.55);transition:transform .3s var(--spring)}
+.shp-q:is(:hover,:focus-visible) .shp-ico{transform:translateY(-4px) rotate(-4deg)}
+.shp-q:active .shp-ico{transform:scale(.9)}
+.shp-ico.on{outline:2px solid var(--accent);outline-offset:2px}
+.shp-glyph{display:grid!important;place-items:center;font-size:26px;color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--panel))}
+.shp-mine-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46px,100%),1fr));gap:8px}
+.shp-slot{justify-self:center;width:min(100%,62px);aspect-ratio:1;border-radius:28%;border:1.5px dashed color-mix(in srgb,var(--text) 22%,transparent)}
+.shp-hint{font-size:12.5px;margin-top:8px}
+
+/* wallet: balance with a doodled underline, the latest points, and where to earn more */
+.shp-wallet{display:flex;flex-direction:column}
+.shp-bal{position:relative;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.shp-bal b{font:700 clamp(28px,3.4cqi,44px)/1 var(--mono);font-variant-numeric:tabular-nums}
+.shp-bal small{color:var(--muted)}
+.shp-bal .coin{display:inline-block;font-size:clamp(20px,2.2cqi,28px);animation:coinspin 3.2s ease-in-out infinite}
+.shp-squig{position:absolute;left:clamp(26px,2.8cqi,36px);bottom:-10px;width:min(130px,60%);height:12px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;animation:shpdraw .9s var(--out) both .3s}
+.shp-ledger{list-style:none;padding:0;display:grid;gap:5px;margin-bottom:12px}
+.shp-ledger li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline;font-size:13px}
+.shp-ledger li.muted{display:block}
+.shp-ledger span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shp-ledger b{font:700 13px var(--mono);min-width:3.5ch;text-align:right}
+.shp-ledger b.up{color:var(--good)}.shp-ledger b.dn{color:var(--bad)}
+.shp-ledger small{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.shp-wal-act{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.shp-pv .shp-ledger{max-height:min(60vh,420px);overflow:auto;padding-right:4px}
+
+/* Capri: a frosted frame in her own cell; she rises out of its top and her feet break out below the stage. Decorative only. */
+.shp-capri{--drop:calc(var(--pad) + 22px);--head:16px;position:relative;z-index:1;min-height:200px;pointer-events:none}
+.shp-capri-fr{position:absolute;left:0;right:0;bottom:0;height:56%;border-radius:var(--r);
+  background:radial-gradient(90% 80% at 62% 100%,color-mix(in srgb,var(--hl) 40%,transparent),transparent 72%),color-mix(in srgb,var(--panel) 42%,transparent);
+  border:1px solid color-mix(in srgb,var(--text) 13%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.shp-capri-fr::before{content:'';position:absolute;inset:16% 8%;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--accent) 55%,transparent);transform:rotate(-9deg)}
+.shp-capri img{position:absolute;left:0;top:var(--head);width:100%;height:calc(100% - var(--head) + var(--drop));object-fit:contain;object-position:70% 100%;
+  filter:drop-shadow(0 16px 18px rgb(0 0 0/.35));transform-origin:60% 100%;animation:shpfloat 6s ease-in-out infinite}
+.shp-capri.cheer img,.shp-capri.shp-me img{animation:shphop .8s var(--spring),shpfloat 6s ease-in-out .8s infinite}
+.shp-spark{position:absolute;left:2%;top:4%;width:min(46%,110px);fill:var(--hl);stroke:color-mix(in srgb,var(--text) 50%,transparent);stroke-width:1.2;stroke-linejoin:round}
+.shp-spark path{transform-box:fill-box;transform-origin:center;animation:twinkle 2.8s ease-in-out infinite}
+.shp-spark path:nth-child(2){animation-delay:.9s}.shp-spark path:nth-child(3){animation-delay:1.8s}
+
+/* the catalogue under the stage */
+.shp-all{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.shp-allhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.shp-allhead h2{font-size:clamp(18px,1.8cqi,24px)}
+.shp-allhead .shp-search{flex:1 1 180px;max-width:280px}.shp-allhead .shp-search .inp{width:100%}
+
+/* 4 columns: everything full width, Capri beside the quick filters and the wallet */
+@container (min-width:560px){
+  .shp-stage{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"spot spot spot spot" "picks picks picks picks" "kinds kinds kinds kinds" "quick quick quick capri" "mine wallet wallet capri"}
+  .shp-capri{display:block}
+  .shp-picks,.shp-kinds{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .shp-quick{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .shp-spot-in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+  #page.tidy .shp-stage{grid-template-areas:"spot spot spot spot" "picks picks picks picks" "kinds kinds kinds kinds" "quick quick quick quick" "mine wallet wallet wallet"}
+}
+/* wide: the spotlight takes the tall left column, like a storefront */
+@container (min-width:880px){
+  .shp-stage{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));grid-template-areas:"spot picks picks picks" "spot kinds kinds kinds" "spot quick quick capri" "mine wallet wallet capri"}
+  .shp-spot-in{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:stretch}
+  .shp-spot-in>.shp-art{aspect-ratio:auto;min-height:clamp(150px,17cqi,280px)} /* the art takes whatever height the column has */
+  .shp-capri{--drop:calc(var(--pad) + 30px)}
+  #page.tidy .shp-stage{grid-template-areas:"spot picks picks picks" "spot kinds kinds kinds" "spot quick quick quick" "mine wallet wallet wallet"}
+}
+@container (max-width:420px){.shp-allhead .shp-search{max-width:none;flex-basis:100%}}
+
+@keyframes shpfill{to{transform:scaleY(1)}}
+@keyframes shpswap{from{opacity:0;transform:translateY(8px)}}
+@keyframes shpmeter{from{transform:scaleX(0)}}
+@keyframes shpdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes shpfloat{50%{transform:translateY(-7px) rotate(-1deg)}}
+@keyframes shphop{35%{transform:translateY(-14px) rotate(-3deg) scale(1.02)}65%{transform:translateY(0) scale(1.02,.97)}}
+@media (prefers-reduced-motion:reduce){.shp-seg.on i{animation:none;transform:none}.shp-capri img,.shp-spark path{animation:none!important}}

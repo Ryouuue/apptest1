@@ -1,0 +1,86 @@
+/* The Android app (js/android.js). Everything here waits for <html data-platform="android">, so desktop and the browser are untouched.
+   Phones (narrow, or short in landscape): the sidebar and the player fold into #dock, one bar at the bottom whose top edge is the
+   focus timer's fuse; tapping or swiping it up slides every page into view. Tablets keep each UI theme's own rail and player.
+   Built from theme tokens only, so all eight UI themes and the four colours dress it. */
+[data-platform=android] #dock{display:none}
+@media (max-width:600px),(max-height:500px){
+  /* one column for every UI theme: top bar, then the page; the dock floats over the page's bottom padding */
+  [data-platform=android] #app:not(.focused):not(.notesfull){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;--pbar:calc(80px + env(safe-area-inset-bottom))}
+  [data-platform=android] #app>#side,[data-platform=android] #app>#player{display:none!important}
+  [data-platform=android] #app>#top{grid-row:1!important;grid-column:1!important;position:relative;inset:auto}
+  [data-platform=android] #app>#page{grid-row:2!important;grid-column:1!important}
+  [data-platform=android] #app:not(.focused):not(.notesfull)>#page:not(.flush){padding-bottom:calc(var(--pbar) + 18px)!important}
+  [data-platform=android] #app:not(.focused):not(.notesfull)>#dock{display:block}
+}
+[data-platform=android].typing #dock{display:none!important} /* the keyboard owns the bottom while typing */
+[data-platform=android] #onboard{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)} /* the survey is fixed, so body's inset padding does not reach it */
+[data-platform=android] #top{scrollbar-width:none}[data-platform=android] #top::-webkit-scrollbar{display:none}
+@media (max-width:600px),(max-height:500px){
+  /* phones: the top bar keeps search, capture and the counters; its mode buttons move to the sheet's quick row */
+  [data-platform=android] #top :is([data-act=tidy],[data-act=lowBattery],[data-act=focused]){display:none}
+  [data-platform=android] #top{gap:5px;padding-left:8px;padding-right:8px}
+  [data-platform=android] #top .tagc>.flame~span{display:none} /* the freeze count: Home's streak card shows it */
+}
+/* the survey on a touchscreen: no keyboard hints, and Continue stays in reach while the tiles scroll */
+[data-platform=android] .ob-foot>.mono,[data-platform=android] .tile>.key{display:none}
+[data-platform=android] .ob-foot{position:sticky;bottom:0;background:var(--bg)}
+
+/* ---------- the bar ---------- */
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:32;pointer-events:none;font-family:var(--font)}
+.pd-bar{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;height:62px;padding:0 8px 0 6px;
+  border-radius:calc(var(--r) + 6px);background:var(--panel);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;pointer-events:auto;touch-action:none}
+/* the fuse: the focus timer burns along the dock's top edge */
+.pd-prog{position:absolute;left:0;right:0;top:0;height:3px;background:color-mix(in srgb,var(--line) 70%,transparent)}
+.pd-prog>i{position:absolute;inset:0;background:var(--hl);transform-origin:0 50%;transform:scaleX(0);transition:transform .5s linear}
+.pd-bar:has(.pd-tmr.run) .pd-prog>i{box-shadow:0 0 10px var(--hl)}
+.pd-here{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:100%;padding:0 4px;color:inherit;text-align:left}
+.pd-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:var(--rb);background:var(--panel2);color:var(--accent)}
+.pd-name{min-width:0;display:grid;line-height:1.15}
+.pd-name b{font:650 15px var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd-name small{font-size:11.5px;color:var(--muted)}
+.pd-here>.ic:last-child{flex:none;color:var(--muted);transform:rotate(180deg);transition:transform .35s var(--spring)}
+#dock.open .pd-here>.ic:last-child{transform:none}
+.pd-tmr{display:grid;justify-items:end;line-height:1}
+.pd-tmr small{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.pd-tmr.run small{color:var(--accent)}.pd-tmr.brk small{color:var(--good)}
+.pd-t{font:700 23px var(--display);font-variant-numeric:tabular-nums;color:var(--text);padding:3px 0 0;min-width:74px;text-align:right}
+.pd-go{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--hl);color:var(--on-hl);transition:transform .2s var(--spring)}
+.pd-go:active,.pd-tile:active,.pd-me:active{transform:scale(.94)}
+
+/* ---------- the sheet ---------- */
+.pd-scrim{position:fixed;inset:0;background:rgba(8,8,12,.5);opacity:0;transition:opacity .3s}
+#dock.open .pd-scrim{opacity:1;pointer-events:auto}
+.pd-sheet{position:fixed;left:0;right:0;bottom:0;max-height:min(84dvh,720px);overflow:auto;overscroll-behavior:contain;padding:8px 14px calc(16px + env(safe-area-inset-bottom));
+  background:var(--panel);color:var(--text);border-radius:26px 26px 0 0;border-top:1px solid var(--line);box-shadow:0 -18px 50px rgba(0,0,0,.35);
+  transform:translateY(105%);transition:transform .42s var(--out);pointer-events:auto;outline:none}
+#dock.open .pd-sheet{transform:translateY(0)}
+.pd-grab{box-sizing:content-box;width:44px;height:5px;margin:-8px auto -4px;border:14px solid transparent;border-width:12px 40px;border-radius:20px;background:var(--line) padding-box;touch-action:none;cursor:grab} /* a wide, invisible hit area around the handle */
+.pd-me{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:var(--r);background:var(--panel2);color:inherit;text-align:left;transition:transform .2s var(--spring)}
+.pd-me .ava{width:42px;height:42px;font-size:17px}
+.pd-me .grow{display:grid;min-width:0}.pd-me b{font:650 16px var(--display)}
+.pd-me small{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd-pts{flex:none;padding:5px 10px;border-radius:99px;border:1px solid var(--line);font-weight:700;font-size:13px}
+.pd-grp h3{margin:16px 4px 8px;font:600 12.5px var(--font);color:var(--muted)}
+.pd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (min-width:480px){.pd-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.pd-tile{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;min-height:76px;padding:10px 4px;border-radius:var(--rb);background:var(--panel2);color:var(--text);transition:transform .2s var(--spring),background .2s}
+.pd-tile span{font-size:11.5px;font-weight:600;line-height:1.15;text-align:center}
+.pd-tile .ic{color:var(--accent)}
+.pd-tile.on{background:var(--hl);color:var(--on-hl)}.pd-tile.on .ic{color:currentColor}
+.pd-tile em{position:absolute;top:6px;right:6px;min-width:18px;padding:1px 5px;border-radius:9px;background:var(--fire);color:#fff;font:700 10.5px/16px var(--font);font-style:normal}
+.pd-quick{display:flex;gap:8px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.pd-quick button{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:99px;border:1px solid var(--line);color:var(--text);font-size:13px;font-weight:600}
+.pd-quick .ic{color:var(--accent)}
+.pd-sound{display:flex;align-items:center;gap:8px;margin-top:16px;padding:8px 8px 8px 10px;border-radius:var(--r);border:1px solid var(--line)}
+.pd-sound .grow{display:grid;min-width:0}.pd-sound b{font-size:14px}.pd-sound small{font-size:11.5px;color:var(--muted)}
+.pd-art{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:var(--rb);background:var(--panel2);color:var(--accent)}
+.pd-sound .playb{width:40px;height:40px}
+/* one moment: the groups rise in order as the sheet arrives */
+#dock.open .pd-grp,#dock.open .pd-quick,#dock.open .pd-sound{animation:pdin .42s var(--out) both;animation-delay:calc(var(--g,4) * 45ms + 70ms)}
+@keyframes pdin{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.pd-sheet,.pd-scrim,.pd-prog>i{transition:none}#dock.open .pd-grp,#dock.open .pd-quick,#dock.open .pd-sound{animation:none}}
+
+/* ---------- Pocket Ember (the desk buddy brain in a shadow root; it moves this box) ---------- */
+#pocket{position:fixed;left:0;top:0;width:240px;height:250px;z-index:31;pointer-events:none;will-change:transform}
+/* Ember steps aside where there is no bar to stand on and the page needs the whole screen: full-screen notes, focused mode, typing */
+#app:is(.notesfull,.focused)~#pocket,.typing #pocket{display:none}

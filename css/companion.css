@@ -1,0 +1,51 @@
+/* The desk buddy's look, shared by companion.html (desktop window, shop preview) and Pocket Ember inside the Android app (js/android.js). */
+#bud{position:absolute;left:0;top:0;display:grid;place-items:end center;touch-action:none;cursor:grab;will-change:transform}
+#bud.held{cursor:grabbing}
+#spr{position:relative;display:grid;place-items:end center;width:100%;height:100%;transform-origin:50% 60%}
+#spr img{position:absolute;bottom:0;height:100%;display:none;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+#spr[data-f=idle] .f-idle,#spr[data-f=step] .f-step,#spr[data-f=fallL] .f-fallL,#spr[data-f=fallR] .f-fallR{display:block}
+#spr[data-f=fallL] img,#spr[data-f=fallR] img{height:92%}
+#bud.flip #spr img,#bud.flip #spr svg{transform:scaleX(-1)}
+#spr svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+#spr .shut{display:none}
+#bud.sleep .eyes,#bud.down .eyes{display:none}#bud.sleep .shut,#bud.down .shut{display:inline}
+#bud.walk #spr{animation:bob .48s ease-in-out infinite}
+#bud.walk.ember #spr{animation:hop .5s cubic-bezier(.3,.7,.4,1) infinite}
+#bud.idle #spr{animation:breathe 3s ease-in-out infinite}
+#bud.land #spr{animation:squash .4s cubic-bezier(.34,1.56,.64,1)}
+#bud.pat #spr{animation:patty .5s cubic-bezier(.34,1.56,.64,1)}
+#bud.cheer #spr{animation:cheer .7s cubic-bezier(.34,1.56,.64,1) 2}
+#say{position:absolute;left:50%;bottom:calc(100% + 10px);max-width:200px;width:max-content;padding:8px 12px;border-radius:14px;background:#fff;color:#3a2440;border:2px solid #3a2440;box-shadow:0 4px 0 rgba(58,36,64,.25);text-align:center;pointer-events:none;opacity:0;transform:translateX(-50%) translateY(6px) scale(.7);transform-origin:50% 100%;transition:opacity .18s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+#say::after{content:'';position:absolute;left:50%;top:100%;width:10px;height:10px;margin:-5px 0 0 -6px;background:#fff;border:solid #3a2440;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#say.on{opacity:1;transform:translateX(-50%)}
+#bud.ember #say{background:#fff4e6;color:#5a1d05;border-color:#7a1d05}#bud.ember #say::after{background:#fff4e6;border-color:#7a1d05}
+.fx{position:absolute;left:50%;top:10%;pointer-events:none;font-size:16px;animation:up 1.2s ease-out forwards}
+.zz{font:800 15px 'Segoe UI',sans-serif;color:#7d6fc4;animation-duration:2.4s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1.06,.94)}45%{transform:translateY(-18px) scale(.95,1.06)}}
+@keyframes breathe{50%{transform:scale(1.015,.985)}}
+@keyframes squash{0%{transform:scale(1.25,.7)}100%{transform:none}}
+@keyframes patty{30%{transform:scale(1.1,.88)}60%{transform:scale(.96,1.05)}}
+@keyframes cheer{40%{transform:translateY(-26px) rotate(-6deg)}70%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes up{0%{opacity:0;transform:translate(var(--x,0),0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x,0) * 2),-70px) scale(1.1)}}
+/* Jiren: the dance loops while idle; walking is one still that wobbles side to side; held, thrown and knocked down use the yelling frame */
+#bud.jiren #spr img{filter:drop-shadow(0 0 6px rgba(255,60,170,.45)) drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+#bud.jiren.walk #spr{animation:wobble .56s ease-in-out infinite;transform-origin:50% 100%}
+#bud.jiren:not(.down) #spr .f-fallL{rotate:-16deg}#bud.jiren:not(.down) #spr .f-fallR{rotate:16deg}
+#bud.jiren.held #spr img{animation:shake .12s linear infinite}
+#bud.jiren.down #spr .f-fallL,#bud.jiren.down #spr .f-fallR{height:86%;transform-origin:50% 100%;translate:0 -40%} /* lifted by half his width so he lies on the floor, not in it */
+#bud.jiren.down #spr .f-fallL{rotate:-84deg}#bud.jiren.down #spr .f-fallR{rotate:84deg}
+#bud.jiren.flip.down #spr .f-fallL{rotate:84deg}#bud.jiren.flip.down #spr .f-fallR{rotate:-84deg}
+#bud.jiren .aura{position:absolute;left:12%;right:12%;bottom:2%;height:22%;border-radius:50%;background:radial-gradient(rgba(255,70,190,.45),transparent 70%);filter:blur(3px);pointer-events:none;opacity:.6;animation:aura 1.6s ease-in-out infinite}
+#bud.jiren.cheer .aura{animation:flare .7s ease-out 2}
+#bud.jiren #say{background:#1d0a18;color:#ffe3f3;border-color:#ff4fb0;box-shadow:0 4px 0 rgba(255,79,176,.3)}#bud.jiren #say::after{background:#1d0a18;border-color:#ff4fb0}
+.fx.ki{color:#ff5fc8;text-shadow:0 0 6px #ff5fc8;font-weight:900}
+.fx.rock{color:#8a6a5a;top:auto;bottom:2px;font-size:20px;animation:debris .7s cubic-bezier(.2,.7,.4,1) forwards}
+.shock{position:absolute;left:50%;bottom:-4px;width:20px;height:8px;margin-left:-10px;border:3px solid rgba(255,90,190,.85);border-radius:50%;pointer-events:none;animation:shock .65s ease-out forwards}
+@keyframes wobble{0%,100%{transform:rotate(-7deg) translateY(0)}25%{transform:rotate(0) translateY(-5px)}50%{transform:rotate(7deg) translateY(0)}75%{transform:rotate(0) translateY(-5px)}}
+@keyframes shake{50%{translate:1.5px -1px}}
+@keyframes aura{50%{opacity:.95;transform:scaleX(1.15)}}
+@keyframes flare{0%{opacity:1;transform:scale(1)}50%{opacity:1;transform:scale(2.3,3.2) translateY(-20%)}100%{opacity:.6;transform:scale(1)}}
+@keyframes shock{to{width:150px;height:30px;margin-left:-75px;bottom:-15px;opacity:0;border-width:1px}}
+@keyframes debris{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(calc(var(--x,0) * 2.6),-38px)}}
+@media (prefers-reduced-motion:reduce){.fx{animation:none!important}}

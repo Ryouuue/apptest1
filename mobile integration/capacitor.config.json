@@ -1,0 +1,11 @@
+{
+  "appId": "app.tempo.study",
+  "appName": "Tempo",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": {
+    "backgroundColor": "#05060a",
+    "allowMixedContent": false,
+    "adjustMarginsForEdgeToEdge": "auto"
+  }
+}

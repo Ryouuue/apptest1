@@ -1,0 +1,42 @@
+/* v7 theme typography. Local OFL fonts in assets/type (copied from assets/Fonts), so every theme looks the same offline.
+   Settings > Look and feel > Fonts > Classic adds .type-classic on <html> and brings back the v6 type;
+   backup/fonts-v6 holds the untouched v6 sheets. Dev 2, Dev 2 classic and Twilight Summit keep their own fonts. */
+@font-face{font-family:'Inter';src:url(../assets/type/Inter.ttf) format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Open Sans';src:url(../assets/type/OpenSans.ttf) format('truetype');font-weight:300 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url(../assets/type/SpaceGrotesk.ttf) format('truetype');font-weight:300 700;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(../assets/type/DMSans.ttf) format('truetype');font-weight:100 1000;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url(../assets/type/PlayfairDisplay.ttf) format('truetype');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url(../assets/type/PlayfairDisplay-Italic.ttf) format('truetype');font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Outfit';src:url(../assets/type/Outfit.ttf) format('truetype');font-weight:100 900;font-display:swap}
+/* Archivo Black ships one weight; the full range stops the browser from smearing a fake bold on top of it. */
+@font-face{font-family:'Archivo Black';src:url(../assets/type/ArchivoBlack.ttf) format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Fredoka';src:url(../assets/type/Fredoka.ttf) format('truetype');font-weight:300 700;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:'Nunito';src:url(../assets/type/Nunito.ttf) format('truetype');font-weight:200 1000;font-display:swap}
+@font-face{font-family:'Baloo 2';src:url(../assets/type/Baloo2.ttf) format('truetype');font-weight:400 800;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url(../assets/type/PlusJakartaSans.ttf) format('truetype');font-weight:200 800;font-display:swap}
+
+/* ---------- Original: Inter throughout, tight headings; the mono labels stay (they are the "ink and highlighter" part) ---------- */
+:root[data-ui=original]:not(.type-classic){--font:'Inter','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;--display:'Inter','Segoe UI Variable Display','Segoe UI',system-ui,sans-serif}
+:root[data-ui=original]:not(.type-classic) :is(h1,h2,.serif,.logo){letter-spacing:-.025em}
+:root[data-ui=original]:not(.type-classic) h1{font-weight:750}
+
+/* ---------- Lavender Loft (dev1): Open Sans ---------- */
+:root[data-ui=dev1]:not(.type-classic){--display:'Open Sans','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;--font:var(--display)}
+:root[data-ui=dev1]:not(.type-classic) :is(h1,h2,.serif){letter-spacing:-.015em}
+
+/* ---------- Graphite Studio: Space Grotesk for headers and numbers, DM Sans for the UI ---------- */
+:root[data-ui=graphite]:not(.type-classic){--display:'Space Grotesk','Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;--font:'DM Sans','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif}
+:root[data-ui=graphite]:not(.type-classic) :is(.stat .big,.tmr-t,.now-t){font-family:var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+/* Margin Notes (Fredoka + Nunito) and Ember Glide (Baloo 2 and friends) set their type in their own sheets. */
+
+/* ---------- Lime Pulse: Archivo Black headlines, Plus Jakarta Sans for the UI ---------- */
+:root[data-ui=lime]:not(.type-classic){--display:'Archivo Black','Segoe UI Black','Segoe UI',system-ui,sans-serif;--font:'Plus Jakarta Sans','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif}
+:root[data-ui=lime]:not(.type-classic) :is(h1,h2,.serif){letter-spacing:-.01em}
+:root[data-ui=lime]:not(.type-classic) h1{font-size:clamp(24px,2.3vw,32px)}
+
+/* Buttons, chips and counters inside headings keep the UI face (a display serif or Archivo Black is too heavy at button size). */
+:root:is([data-ui=original],[data-ui=dev1],[data-ui=graphite],[data-ui=lime]):not(.type-classic) :is(h1,h2,h3) :is(.btn,button,small,.muted){font-family:var(--font);font-style:normal}
+
+/* Wider faces than v6: long headings wrap inside their box instead of pushing it wider. */
+:root:not(.type-classic) :is(h1,h2,h3){overflow-wrap:break-word;min-width:0}

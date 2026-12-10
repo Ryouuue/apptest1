@@ -1,0 +1,149 @@
+/* Lime Pulse (shop theme): black panels on a graphite floor, a slim icon rail on the left (avatar at the foot), big
+   rounded panels, chartreuse for what is active, violet, coral and amber bubbles for colour. Stat tiles are little card
+   stacks that fan out on hover; buttons squish when pressed. Bubbles rise behind the panels and pop when you click empty
+   background (js/themefx.js). Loaded on demand by js/themes.js. */
+:root[data-ui=lime]{--ui:lime;color-scheme:dark;
+  --bg:#1e1e1e;--panel:#0f0f0f;--panel2:#1c1c1c;--line:#2d2d2d;--text:#f3f3ee;--muted:#a3a39b;
+  --accent:#d9ff3f;--hl:#d9ff3f;--on-hl:#141900;--shade:transparent;--good:#7ee081;--bad:#ff6b6b;--fire:#ffb547;--info:#a58bff;
+  --p1:#c9bfff;--p2:#e6f7a8;--p3:#a8e3ee;--p4:#bfe8a8;--ink:#141414;
+  --violet:#9b7bff;--coral:#ff6b6b;--amber:#ffb547;--rail:#121212;--rail-fg:#8c8c86;--rail-fg2:#f3f3ee;--stack:#363636;--stack2:#2a2a2a;--edge:rgba(255,255,255,.06);
+  --t1:linear-gradient(165deg,#5b5fd8,#2b2c44 78%);--t2:linear-gradient(165deg,#7d8a2e,#2f321d 78%);--t3:linear-gradient(165deg,#3a8ea0,#22323b 78%);--t4:linear-gradient(165deg,#5f9e45,#263522 78%);
+  --r:28px;--rb:999px;--shadow:0 26px 60px rgba(0,0,0,.6);--lift:0 14px 30px rgba(0,0,0,.4);
+  --display:'Syne','Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;--font:'Manrope','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;
+  --fx:#9b7bff #ff6b6b #ffb547 #d9ff3f;--fxa:.85;--tb-bg:#121212;--tb-line:#1e1e1e}
+[data-ui=lime] h1,[data-ui=lime] h2,[data-ui=lime] .serif{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
+[data-ui=lime] h1{font-weight:800}
+
+/* ---------- layout: the rail (always icons only) and one big content column ---------- */
+[data-ui=lime] #app:not(.focused):not(.notesfull){grid-template-columns:84px minmax(0,1fr)}
+[data-ui=lime] #app #side{padding:18px 0 16px;align-items:center;gap:4px;background:var(--rail);border-right:0;scrollbar-width:thin}
+[data-ui=lime] #app .logo{padding:0 0 12px;flex-direction:column;gap:0}
+[data-ui=lime] #app :is(.logo .lbl,.logo .sidetog,.side-promo,.nav .lbl,.me .grow){display:none}
+[data-ui=lime] #app .nav-h{display:block;flex:none;width:20px;height:1px;padding:0;margin:8px 0;font-size:0;background:color-mix(in srgb,var(--rail-fg) 35%,transparent)}
+[data-ui=lime] #app #side nav>.nav-h:first-child{display:none}
+[data-ui=lime] #app .nav{flex:none;width:48px;height:48px;padding:0;justify-content:center;border-radius:16px;color:var(--rail-fg);transition:transform .4s var(--spring),background .15s,color .15s}
+[data-ui=lime] #app .nav:hover{background:color-mix(in srgb,var(--rail-fg2) 10%,transparent);color:var(--rail-fg2);transform:scale(1.06)}
+[data-ui=lime] #app .nav:active{transform:scale(1.12,.86)}
+[data-ui=lime] #app .nav.on{background:var(--hl);color:var(--on-hl)}
+[data-ui=lime] #app .nav.on .ic{color:var(--on-hl)}
+[data-ui=lime] #app .nav.on::before{display:none}
+[data-ui=lime] #app .nav .cnt{display:block;position:absolute;top:6px;right:6px;width:9px;height:9px;min-width:0;padding:0;margin:0;font-size:0;border-radius:50%;background:var(--coral);box-shadow:0 0 0 2px var(--rail)}
+[data-ui=lime] #app .nav .cnt svg{display:none}
+[data-ui=lime] #app .me{width:auto;margin-top:auto;padding:0;border:0;justify-content:center;background:none}
+[data-ui=lime] #app .me:hover{transform:scale(1.08)}
+[data-ui=lime] .ava{border-radius:50%;background:var(--amber);color:var(--ink);font-family:var(--display)}
+[data-ui=lime] #app .me .ava{width:42px;height:42px;box-shadow:0 0 0 2px var(--rail),0 0 0 4px var(--hl)}
+[data-ui=lime] #top{padding:0 28px}
+[data-ui=lime] .search{width:min(420px,30vw);border:0;border-radius:999px;background:var(--panel);padding:11px 18px}
+[data-ui=lime] .search:hover{transform:none;box-shadow:inset 0 0 0 1.5px var(--hl)}
+[data-ui=lime] kbd{border-radius:999px;border-color:var(--line);font-family:var(--font)}
+[data-ui=lime] .tagc{border:0;border-radius:999px;background:var(--panel);font:700 13px var(--font);padding:8px 13px;white-space:nowrap}
+[data-ui=lime] .tagc:hover{transform:translateY(-2px) scale(1.04)}
+[data-ui=lime] #top .icb{border-radius:50%;background:var(--panel)}
+[data-ui=lime] #top .icb:hover{background:var(--panel2)}
+[data-ui=lime] .badge{background:var(--coral);color:#2a0707;border-radius:999px}
+[data-ui=lime] #page{padding:4px 28px 26px}
+[data-ui=lime] #page.flush{padding:0 18px 14px}
+[data-ui=lime] #player{margin:0 28px 16px;border:0;border-radius:26px;background:var(--panel)}
+[data-ui=lime] .art{border-radius:50%}
+[data-ui=lime] .playb{border-radius:50%;box-shadow:none;transition:transform .4s var(--spring)}
+[data-ui=lime] .playb:hover{transform:scale(1.08)}[data-ui=lime] .playb:active{transform:scale(1.12,.84)}
+[data-ui=lime] .tmr-t{font:800 22px var(--display);font-variant-numeric:tabular-nums}
+
+/* ---------- pieces: pills that squish, big black panels ---------- */
+[data-ui=lime] .card{border:1px solid var(--edge);padding:22px}
+[data-ui=lime] .card>h2{font-size:19px}
+[data-ui=lime] .btn{border-radius:999px;font-weight:700;box-shadow:none;transition:transform .45s var(--spring),filter .15s,box-shadow .2s}
+[data-ui=lime] .btn:hover{transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 8px 24px color-mix(in srgb,var(--hl) 28%,transparent)}
+[data-ui=lime] .btn:active{transform:scale(1.07,.86);transition-duration:.08s}
+[data-ui=lime] .btn.ghost,[data-ui=lime] .btn.sm.ghost{background:var(--panel2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+[data-ui=lime] .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--text)}
+[data-ui=lime] .btn.good{background:var(--good);color:#082a0a}[data-ui=lime] .btn.danger{background:var(--coral);color:#2a0707}
+[data-ui=lime] .icb{border-radius:14px;transition:transform .4s var(--spring),background .15s,color .15s}
+[data-ui=lime] .icb:active{transform:scale(1.14,.82)}
+[data-ui=lime] :is(.chip,label.f,.pill,.due,.soon,.lvb small,.ladder li b,.stamp){font-family:var(--font);letter-spacing:0}
+[data-ui=lime] .chip{border:0;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border-radius:999px;font-size:12px;font-weight:700;text-transform:none;padding:5px 12px}
+[data-ui=lime] label.f{text-transform:none;font-size:13px;font-weight:700}
+[data-ui=lime] .pill{border-radius:999px}
+[data-ui=lime] .inp{border:1px solid var(--line);border-radius:16px}
+[data-ui=lime] .seg{border-radius:999px}[data-ui=lime] .seg button{border-radius:999px}
+[data-ui=lime] .seg button.on{background:var(--hl);color:var(--on-hl)}
+[data-ui=lime] .tgl{border-radius:999px}[data-ui=lime] .tgl::after{border-radius:50%}
+[data-ui=lime] .tgl[aria-checked=true]{background:var(--hl)}[data-ui=lime] .tgl[aria-checked=true]::after{background:var(--on-hl)}
+[data-ui=lime] :where(.tile,.pick button,.qo,.lvb,.day,.nf-card,.deck,.nf-ask,.ck,.lk-slot,.ach,.composer){border-width:1px;border-color:var(--edge)}
+[data-ui=lime] :is(.tile,.pick button,.qo,.lvb){border-radius:20px}
+[data-ui=lime] :is(.tile,.qo,.pick button,.lvb,.ach,.next,.nf-add):hover{border-color:var(--line);box-shadow:var(--lift)}
+[data-ui=lime] :is(.tile,.pick button,.qo).on{border-color:var(--hl);box-shadow:0 0 0 1px var(--hl)}
+[data-ui=lime] .tile.on{color:var(--on-hl)}
+[data-ui=lime] .day{border-radius:16px}[data-ui=lime] .day.sel{border-color:var(--hl);box-shadow:0 0 0 1px var(--hl)}
+[data-ui=lime] :is(.day.today>b>span,.mini:not(#app) .today,.wk .hit i){background:var(--hl);color:var(--on-hl);border-radius:999px}
+[data-ui=lime] .pnode{border-radius:50%;border:0;background:var(--panel2);box-shadow:0 8px 0 -3px var(--stack)} /* lessons as bubbles */
+[data-ui=lime] .pnode:hover{box-shadow:0 10px 0 -3px var(--stack)}[data-ui=lime] .pnode:active{transform:scale(1.1,.88);box-shadow:none}
+[data-ui=lime] .pnode.done{background:var(--hl);color:var(--on-hl);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--hl) 40%,var(--stack))}
+[data-ui=lime] .pnode.cur{background:var(--violet);color:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--violet) 30%,transparent)}
+[data-ui=lime] .unit{background:var(--hl);color:var(--on-hl);border-radius:28px;box-shadow:none}
+[data-ui=lime] .unit .btn{background:var(--on-hl);color:var(--hl)}
+/* flashcards and shop items get the stacked-card look */
+[data-ui=lime] .fc-face{border:0;border-radius:30px;background:var(--panel2);box-shadow:0 12px 0 -5px var(--stack),0 24px 0 -10px var(--stack2)}
+[data-ui=lime] .fc-back{background:var(--hl);color:var(--on-hl)}
+[data-ui=lime] .shp-card{box-shadow:0 10px 0 -4px var(--stack),0 20px 0 -8px var(--stack2);transition:transform .4s var(--spring),box-shadow .3s}
+[data-ui=lime] .shp-card:hover{transform:translateY(-4px);box-shadow:0 14px 0 -4px var(--stack),0 28px 0 -8px var(--stack2)}
+[data-ui=lime] .pcard,[data-ui=lime] .cele div{border:0;border-radius:30px;box-shadow:var(--shadow)}
+[data-ui=lime] .cele div{background:var(--hl);color:var(--on-hl)}
+[data-ui=lime] :is(.msg.user,.am.u,.co-pill.on,.tools .icb.on,.sc.sel){background:var(--hl);color:var(--on-hl);border-color:transparent;box-shadow:none}
+[data-ui=lime] :is(.nf-plus,.q-go,.mu-go,.pf-ava){box-shadow:none}
+[data-ui=lime] .pf-ava{border-radius:50%}
+[data-ui=lime] .board{border-color:var(--edge);border-radius:28px}
+[data-ui=lime] :is(.tools,.zoom,.tray){border:0;border-radius:22px}
+[data-ui=lime] .co-side{border:0;border-radius:30px}
+[data-ui=lime] .nf-card,[data-ui=lime] .deck{border-radius:24px}
+
+/* ---------- home: bubbles behind Ember, stacked stat tiles ---------- */
+[data-ui=lime] .hero{border:0;border-radius:32px;background:var(--panel)}
+[data-ui=lime] .hero::before{-webkit-mask-image:linear-gradient(90deg,transparent 45%,#000 62%);mask-image:linear-gradient(90deg,transparent 45%,#000 62%);background:
+  radial-gradient(circle at calc(100% - 96px) 50%,var(--hl) 0 82px,transparent 83px),radial-gradient(circle at calc(100% - 222px) 26%,var(--coral) 0 24px,transparent 25px),
+  radial-gradient(circle at calc(100% - 206px) 80%,var(--amber) 0 34px,transparent 35px),radial-gradient(circle at calc(100% - 24px) 14%,var(--violet) 0 15px,transparent 16px),
+  radial-gradient(circle at calc(100% - 290px) 60%,var(--violet) 0 8px,transparent 9px)}
+[data-ui=lime] .hero h1 .hl{background:none;color:inherit;padding:0}
+[data-ui=lime] .stats{gap:18px;padding-bottom:12px}
+[data-ui=lime] .stat{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:148px;padding:16px 18px;border-radius:24px;background:none;color:#f6f6f1;transition:transform .4s var(--spring)}
+[data-ui=lime] .stat::before,[data-ui=lime] .stat::after{content:'';position:absolute;inset:0;border-radius:inherit;transition:transform .45s var(--spring)}
+[data-ui=lime] .stat::before{z-index:-1;background:var(--tile);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+[data-ui=lime] .stat::after{z-index:-2;background:var(--stack);transform:translateY(9px) scale(.93);box-shadow:0 9px 0 -4px var(--stack2)}
+[data-ui=lime] .stat:nth-child(1){--tile:var(--t1)}[data-ui=lime] .stat:nth-child(2){--tile:var(--t2)}[data-ui=lime] .stat:nth-child(3){--tile:var(--t3)}[data-ui=lime] .stat:nth-child(4){--tile:var(--t4)}
+[data-ui=lime] .stat:hover{transform:translateY(-4px) rotate(1deg);box-shadow:none}
+[data-ui=lime] .stat:hover::after{transform:translate(-8px,12px) rotate(-6deg) scale(.95)}
+[data-ui=lime] .stat>span:first-child{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.45);font-size:17px!important}
+[data-ui=lime] .stat .big{margin-top:auto;padding-top:14px;font:800 30px/1.05 var(--display)}
+[data-ui=lime] .stat .big small{font-family:var(--font)}
+[data-ui=lime] .stat .bar{background:rgba(255,255,255,.18)}[data-ui=lime] .stat .bar i{background:var(--hl)}
+[data-ui=lime] .bars .b i,[data-ui=lime] .boxes i{background:color-mix(in srgb,var(--text) 26%,var(--panel));border-radius:999px}
+[data-ui=lime] .bars .b.today i{background:var(--hl)}[data-ui=lime] .bars .b.zero i{background:var(--line)}
+[data-ui=lime] :is(.pbar b,.lbar b,.ruler b,.pf-xp .bar i){background:var(--hl)}
+[data-ui=lime] .now-t{font:800 36px/1 var(--font);letter-spacing:-.03em}
+
+/* ---------- overlays ---------- */
+[data-ui=lime] .scrim{background:rgba(6,6,6,.62);backdrop-filter:blur(6px)}
+[data-ui=lime] .modal{border:1px solid var(--line);border-radius:30px}
+[data-ui=lime] :is(.pop,.wl-pop,.gtip){border:1px solid var(--line);border-radius:22px}
+[data-ui=lime] .toast{border:0;border-radius:18px;background:var(--panel2);box-shadow:var(--shadow),inset 4px 0 0 var(--hl)}
+[data-ui=lime] .toast.bad{box-shadow:var(--shadow),inset 4px 0 0 var(--coral)}
+[data-ui=lime] .pal-l button.on{box-shadow:inset 4px 0 0 var(--hl)}
+[data-ui=lime] .nsub{background:var(--bg)}
+[data-ui=lime] :is(.ns-top,.ns-side,.ns-ai){border-color:var(--line)}
+[data-ui=lime] :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:1024px){[data-ui=lime] #top{padding:0 18px}[data-ui=lime] #page{padding:4px 18px 22px}[data-ui=lime] #player{margin:0 18px 14px}}
+@media (max-height:1000px){[data-ui=lime] #app #side{gap:2px}[data-ui=lime] #app .nav{width:40px;height:40px;border-radius:13px}[data-ui=lime] #app .nav-h{margin:5px 0}[data-ui=lime] #app .logo{padding-bottom:6px}}
+
+/* ---------- colours: Default is black and lime above; the rail stays dark in Paper so the pill still pops ---------- */
+:root[data-ui=lime][data-theme=dark]{--bg:#0a0a0a;--panel:#161616;--panel2:#202020;--line:#303030;--rail:#000;--stack:#2e2e2e;--stack2:#222;--tb-bg:#000;--tb-line:#161616}
+:root[data-ui=lime][data-theme=light]{color-scheme:light;--bg:#e9e8e1;--panel:#fdfdf9;--panel2:#f1f0e8;--line:#d9d8ce;--text:#151515;--muted:#5f5f58;
+  --accent:#4f6b00;--good:#2a7a2e;--bad:#c62828;--fire:#a8590c;--info:#5b3fd1;--rail:#151515;--stack:#d2d1c6;--stack2:#c4c3b7;--edge:rgba(0,0,0,.06);
+  --lift:0 14px 30px rgba(30,30,20,.14);--shadow:0 22px 44px rgba(30,30,20,.14);--fxa:.75;--tb-bg:#dfded6;--tb-line:#d0cfc5}
+:root[data-ui=lime][data-theme=rose]{color-scheme:light;--bg:#f8dfe8;--panel:#fff7fa;--panel2:#fbe6ee;--line:#efc2d3;--text:#3b1626;--muted:#8a5266;
+  --accent:#b8245a;--hl:#ff8fb4;--on-hl:#3b1626;--good:#1b7a48;--bad:#b3261e;--fire:#b8541a;--info:#7a3fb8;--ink:#3b1626;
+  --rail:#3b1626;--rail-fg:#d9a9bb;--rail-fg2:#fff7fa;--stack:#efc2d3;--stack2:#e5adc2;--edge:rgba(59,22,38,.08);--violet:#b48cff;--coral:#ff7a8a;--amber:#ffb86b;
+  --lift:0 14px 30px rgba(160,50,90,.14);--shadow:0 22px 44px rgba(160,50,90,.16);--fx:#b48cff #ff7a8a #ffb86b #ff8fb4;--fxa:.75;--tb-bg:#f2d0dd;--tb-line:#efc2d3}
+/* Default is dark here, so note covers and deck cards take app.css's dark treatment too */
+[data-ui=lime][data-theme=default] .cov.def .c0{fill:hsl(var(--h) 32% 24%)}[data-ui=lime][data-theme=default] .cov.def .c1{stroke:hsl(var(--h) 60% 75% / .3)}[data-ui=lime][data-theme=default] .cov.def .ci{fill:hsl(var(--h) 60% 80% / .2)}
+[data-ui=lime][data-theme=default] .dk-stack i{background:hsl(var(--h) 32% 28%);border-color:hsl(var(--h) 50% 62%);color:hsl(var(--h) 60% 86%)}

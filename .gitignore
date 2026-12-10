@@ -1,0 +1,12 @@
+/dist 
+/node_modules
+# personal data snapshots (tools/backup-userdata.js and server exports)
+/backup/userdata-*
+# offline compilers for Experiment > Coding (node tools/fetch-toolchain.js)
+/vendor/toolchain
+
+# local test profiles, promo renders, reference media (not app files)
+/run*/
+/brag-output*/
+/video ref/
+/backup/

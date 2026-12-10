@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempo buddy</title>
+<!-- The desk buddy (Electron: its own transparent window that walks the taskbar; ?demo=1: a little stage for the shop preview). -->
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;font:600 13px/1.35 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+body.demo::after{content:'';position:absolute;left:0;right:0;bottom:0;height:18px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 14px,transparent 14px 28px);border-top:2px solid rgba(0,0,0,.18)}
+</style>
+<link rel="stylesheet" href="css/companion.css">
+</head>
+<body>
+<div id="bud" aria-label="Desk buddy. Click for a headpat, drag to carry, double-click to open Tempo"><div id="say" role="status" aria-live="polite"></div><div id="spr" data-f="idle"></div></div>
+<script src="js/companion.js"></script>
+</body>
+</html>

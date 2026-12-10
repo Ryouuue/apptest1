@@ -1,0 +1,66 @@
+{
+  "name": "tempo",
+  "version": "1.0.0",
+  "description": "Tempo: study in rhythm",
+  "author": "Tempo",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/logic.test.js && node tests/games.test.js && node tests/capri.test.js && node tests/cloud.test.js && node tests/ai.test.mjs && node tests/coderun.test.js && node tests/xpack.test.js && node tests/i18n.test.js",
+    "icon": "electron electron/make-icon.js",
+    "dist": "electron-builder --win portable",
+    "fetch-toolchain": "node tools/fetch-toolchain.js",
+    "pack-experiment": "node tools/pack-experiment.js"
+  },
+  "devDependencies": {
+    "electron": "^45.3.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "app.tempo.study",
+    "productName": "Tempo",
+    "files": [
+      "index.html",
+      "companion.html",
+      "assets/buddy/**",
+      "assets/capri/**",
+      "!assets/capri/capri.json",
+      "assets/frames/**",
+      "assets/icons/**",
+      "assets/type/*.ttf",
+      "css/**",
+      "js/**",
+      "wallpaper/**",
+      "electron/main.js",
+      "electron/preload.js",
+      "electron/media.js",
+      "electron/buddy-preload.js",
+      "electron/coderun.js",
+      "electron/xpack.js"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "Tempo.exe"
+    }
+  },
+  "dependencies": {
+    "sonner": "^2.0.8"
+  },
+  "allowScripts": {
+    "sonner@2.0.8": true
+  }
+}

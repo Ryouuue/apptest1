@@ -1,0 +1,128 @@
+/* Graphite Studio (shop theme): a charcoal studio desk. An inset sidebar whose active page is a light-outlined pill, a wide
+   pill search, a hero with glossy orbs, and pastel stat tiles that tilt toward the pointer with a sheen that follows it
+   (js/themefx.js adds .fx-tilt and floats orbs behind the panels). Loaded on demand by js/themes.js. */
+:root[data-ui=graphite]{--ui:graphite;color-scheme:dark;
+  --bg:#1c1d21;--panel:#25262b;--panel2:#2e2f35;--line:#3a3b42;--text:#eeeef0;--muted:#a3a4ac;
+  --accent:#b8c8ff;--hl:#e8eaf0;--on-hl:#18191d;--shade:transparent;--good:#82d8a6;--bad:#ff8b8b;--fire:#ffb07a;--info:#9fc1ff;
+  --p1:#d4def0;--p2:#d3ead4;--p3:#f4e8b4;--p4:#e0d8f5;--ink:#1a1b1f;
+  --edge:rgba(255,255,255,.1);--edge2:rgba(255,255,255,.26);--sheen:rgba(255,255,255,.5);--orb:#303238;
+  --r:22px;--rb:12px;--shadow:0 22px 50px rgba(0,0,0,.5);--lift:0 14px 30px rgba(0,0,0,.34);
+  --display:'Geist','Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;--font:'Geist','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;
+  --mono:'Geist Mono','Cascadia Mono',Consolas,ui-monospace,monospace;
+  --fx:#d4def0 #d3ead4 #f4e8b4 #e0d8f5;--fxa:.28;--tb-bg:#16171a;--tb-line:#2a2b30}
+[data-ui=graphite] body{background:radial-gradient(1100px 600px at 85% -10%,color-mix(in srgb,var(--text) 5%,transparent),transparent 65%),var(--bg)}
+[data-ui=graphite] h1,[data-ui=graphite] h2,[data-ui=graphite] .serif{font-family:var(--display);font-weight:600;letter-spacing:-.025em}
+[data-ui=graphite] .card>h2{font-size:18px}
+
+/* ---------- shell: the sidebar is an inset panel of its own ---------- */
+[data-ui=graphite] #app{padding:12px;column-gap:14px}
+[data-ui=graphite] #app.notesfull{padding:0}
+[data-ui=graphite] #side{border:1px solid var(--edge);border-radius:22px;padding:16px 12px}
+[data-ui=graphite] .logo{font:600 20px var(--display);letter-spacing:-.03em}
+[data-ui=graphite] .nav-h{font:500 12px var(--font);text-transform:none;letter-spacing:0;padding:16px 12px 6px}
+[data-ui=graphite] .nav{border-radius:12px;padding:9px 12px;font-weight:500}
+[data-ui=graphite] .nav:hover{background:color-mix(in srgb,var(--text) 5%,transparent)}
+[data-ui=graphite] .nav.on{background:color-mix(in srgb,var(--text) 7%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--text) 55%,transparent);font-weight:600}
+[data-ui=graphite] .nav.on::before{display:none}
+[data-ui=graphite] .nav.on .ic{color:var(--text)}
+[data-ui=graphite] .nav .cnt{background:var(--p1);color:var(--ink);border-radius:999px}
+[data-ui=graphite] .me{border-color:var(--edge);border-radius:16px}
+[data-ui=graphite] .ava{border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--p4));color:var(--ink)}
+[data-ui=graphite] .search{width:min(520px,36vw);padding:10px 16px;border-radius:999px;border:1px solid var(--edge);background:var(--panel)}
+[data-ui=graphite] .search:hover{border-color:var(--edge2);transform:none}
+[data-ui=graphite] kbd{border-color:var(--edge2);border-radius:7px}
+[data-ui=graphite] #top .btn.ghost{background:var(--hl);color:var(--on-hl);box-shadow:none}
+[data-ui=graphite] .tagc{border:1px solid var(--edge);border-radius:999px;font:500 12.5px var(--mono);white-space:nowrap}
+[data-ui=graphite] .tagc:hover{transform:translateY(-1px);border-color:var(--edge2)}
+[data-ui=graphite] #top .icb{border-radius:50%}
+[data-ui=graphite] #page{padding:6px clamp(10px,1.6vw,22px) 24px}
+[data-ui=graphite] #player{margin:10px 0 0;border:1px solid var(--edge);border-radius:20px;box-shadow:none}
+[data-ui=graphite] .playb{border-radius:50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),var(--lift)}
+[data-ui=graphite] .playb:hover{transform:scale(1.06)}[data-ui=graphite] .playb:active{transform:scale(.92);box-shadow:none}
+[data-ui=graphite] .tmr-t{font:600 22px var(--mono)}
+[data-ui=graphite] .tmr-bar{background:linear-gradient(90deg,var(--p1),var(--p2),var(--p3),var(--p4))}
+
+/* ---------- pieces: light pills, hairline light borders, no stamped shadows ---------- */
+[data-ui=graphite] .btn{border-radius:var(--rb);font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 20px rgba(0,0,0,.26)}
+[data-ui=graphite] .btn:hover{transform:translateY(-1px);filter:brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--lift)}
+[data-ui=graphite] .btn:active{transform:translateY(1px) scale(.98);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+[data-ui=graphite] .btn.sm{border-radius:10px}
+[data-ui=graphite] .btn.ghost,[data-ui=graphite] .btn.sm.ghost{background:color-mix(in srgb,var(--text) 5%,transparent);color:var(--text);box-shadow:inset 0 0 0 1px var(--edge2)}
+[data-ui=graphite] .btn.ghost:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 60%,transparent)}
+[data-ui=graphite] .ripple{background:rgba(255,255,255,.3)}
+[data-ui=graphite] .chip{border:1px solid var(--edge2);color:var(--text);background:color-mix(in srgb,var(--text) 5%,transparent);border-radius:999px;font:500 12px var(--font);text-transform:none;letter-spacing:0}
+[data-ui=graphite] label.f{font:500 12.5px var(--font);text-transform:none;letter-spacing:0}
+[data-ui=graphite] .card{border-color:var(--edge);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text) 4%,transparent)}
+[data-ui=graphite] .inp{border:1px solid var(--edge2);border-radius:12px}
+[data-ui=graphite] .seg{border-radius:999px}[data-ui=graphite] .seg button{border-radius:999px}
+[data-ui=graphite] .seg button.on{background:var(--hl);color:var(--on-hl)}
+[data-ui=graphite] .tgl{border-radius:999px}[data-ui=graphite] .tgl::after{border-radius:50%}
+[data-ui=graphite] .tgl[aria-checked=true]{background:var(--p2)}[data-ui=graphite] .tgl[aria-checked=true]::after{background:var(--ink)}
+[data-ui=graphite] :is(.tile,.qo,.pick button,.lvb,.ach,.next,.nf-add,.day):hover{box-shadow:var(--lift)}
+[data-ui=graphite] :is(.tile,.pick button,.qo).on{border-color:var(--text);box-shadow:0 0 0 1px var(--text)}
+[data-ui=graphite] :where(.tile,.pick button,.qo,.lvb){border-width:1px;border-color:var(--edge2)} /* :where keeps .on/.ok/.no colours winning */
+[data-ui=graphite] .day{border-color:var(--edge)}[data-ui=graphite] .day.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+[data-ui=graphite] .pnode{border-width:1px;border-color:var(--edge2);box-shadow:none}
+[data-ui=graphite] .pnode:hover{box-shadow:var(--lift)}
+[data-ui=graphite] .pnode.done{background:var(--p2);color:var(--ink);border-color:transparent;box-shadow:none}
+[data-ui=graphite] .pnode.cur{border-color:var(--text);box-shadow:0 0 0 4px color-mix(in srgb,var(--text) 14%,transparent)}
+[data-ui=graphite] .unit{background:var(--p1);color:var(--ink);box-shadow:none;border-radius:22px}
+[data-ui=graphite] .unit .btn{background:var(--ink);color:var(--p1)}
+[data-ui=graphite] .fc-face,[data-ui=graphite] .pcard,[data-ui=graphite] .cele div{border:1px solid var(--edge2);box-shadow:var(--shadow)}
+[data-ui=graphite] .fc-back{background:var(--p4);color:var(--ink)}
+[data-ui=graphite] .co-pill.on,[data-ui=graphite] .tools .icb.on{background:var(--hl);color:var(--on-hl);border-color:transparent;box-shadow:none}
+[data-ui=graphite] :is(.nf-plus,.q-go,.mu-go,.pf-ava){box-shadow:var(--lift)}
+[data-ui=graphite] :where(.nf-card,.deck,.nf-ask,.co-side,.board,.tools,.zoom,.tray,.composer,.ck,.lk-slot){border-color:var(--edge)}
+[data-ui=graphite] .board{border-radius:24px}
+
+/* ---------- home: a studio hero with glossy orbs, pastel tiles ---------- */
+[data-ui=graphite] .hero{min-height:210px;border:1px solid var(--edge);border-radius:26px;background:radial-gradient(90% 140% at 100% 0,color-mix(in srgb,var(--text) 8%,var(--panel)),var(--panel) 62%)}
+[data-ui=graphite] .hero::before{inset:-8% -3% -8% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%);animation:orbs 10s ease-in-out infinite alternate;background:
+  radial-gradient(circle at 34% 28%,var(--sheen),transparent 34%) 30% 4%/110px 110px no-repeat,radial-gradient(circle closest-side,var(--orb) 0 92%,var(--edge2) 96%,transparent) 30% 4%/110px 110px no-repeat,
+  radial-gradient(circle at 34% 28%,var(--sheen),transparent 34%) 98% 0/96px 96px no-repeat,radial-gradient(circle closest-side,color-mix(in srgb,var(--p1) 24%,var(--orb)) 0 92%,var(--edge2) 96%,transparent) 98% 0/96px 96px no-repeat,
+  radial-gradient(circle at 34% 28%,var(--sheen),transparent 34%) 8% 92%/84px 84px no-repeat,radial-gradient(circle closest-side,color-mix(in srgb,var(--p4) 24%,var(--orb)) 0 92%,var(--edge2) 96%,transparent) 8% 92%/84px 84px no-repeat,
+  radial-gradient(circle at 34% 28%,var(--sheen),transparent 34%) 62% 108%/120px 120px no-repeat,radial-gradient(circle closest-side,var(--orb) 0 92%,var(--edge2) 96%,transparent) 62% 108%/120px 120px no-repeat,
+  radial-gradient(circle at 34% 28%,var(--sheen),transparent 34%) 100% 70%/64px 64px no-repeat,radial-gradient(circle closest-side,color-mix(in srgb,var(--p2) 24%,var(--orb)) 0 92%,var(--edge2) 96%,transparent) 100% 70%/64px 64px no-repeat}
+[data-ui=graphite] .hero h1{font-size:clamp(28px,2.8vw,38px)}
+[data-ui=graphite] .hero h1 .hl{background:none;color:inherit;padding:0}
+[data-ui=graphite] .stats{gap:14px}
+[data-ui=graphite] .stat{display:flex;flex-direction:column;min-height:132px;padding:18px 18px 16px;border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+[data-ui=graphite] .stat:hover{transform:translateY(-2px);box-shadow:var(--lift)}
+[data-ui=graphite] .stat .big{margin-top:auto;padding-top:12px;font:600 30px/1.1 var(--display);letter-spacing:-.03em}
+[data-ui=graphite] .stat .bar{background:rgba(0,0,0,.1)}
+[data-ui=graphite] .bars .b:nth-child(4n+1) i{background:var(--p1)}[data-ui=graphite] .bars .b:nth-child(4n+2) i{background:var(--p2)}
+[data-ui=graphite] .bars .b:nth-child(4n+3) i{background:var(--p3)}[data-ui=graphite] .bars .b:nth-child(4n) i{background:var(--p4)}
+[data-ui=graphite] .bars .b.today i{background:var(--hl)}[data-ui=graphite] .bars .b.zero i{background:var(--line)}
+[data-ui=graphite] .pbar b{background:var(--p2)}
+[data-ui=graphite] .wk .hit i{background:var(--p2);color:var(--ink)}
+[data-ui=graphite] .ask-card{background-image:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--p4) 12%,transparent),transparent 55%)}
+
+/* magnetic tilt (js/themefx.js sets --rx/--ry/--mx/--my): important beats the entrance animations' fill */
+[data-ui=graphite] .fx-tilt{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-2px)!important;transition:transform .14s linear,box-shadow .2s!important;box-shadow:var(--lift);
+  background-image:radial-gradient(circle at var(--mx) var(--my),color-mix(in srgb,#fff 22%,transparent),transparent 48%)!important}
+
+/* ---------- overlays ---------- */
+[data-ui=graphite] .scrim{background:rgba(8,9,11,.6);backdrop-filter:blur(8px)}
+[data-ui=graphite] .modal{border:1px solid var(--edge2);border-radius:26px}
+[data-ui=graphite] .pop,[data-ui=graphite] .wl-pop,[data-ui=graphite] .gtip{border:1px solid var(--edge2);border-radius:18px}
+[data-ui=graphite] .toast{border:1px solid var(--edge2);border-radius:14px}[data-ui=graphite] .toast.bad{border-color:var(--bad)}
+[data-ui=graphite] .cele div{border-radius:28px}
+[data-ui=graphite] .pal-l button.on{box-shadow:inset 0 0 0 1px var(--edge2)}
+[data-ui=graphite] .nsub{background:var(--bg)}
+[data-ui=graphite] .ns-top,[data-ui=graphite] .ns-side,[data-ui=graphite] .ns-ai{border-color:var(--edge)}
+
+@keyframes orbs{to{transform:translate(-10px,8px)}}
+
+/* ---------- colours: Default is the charcoal above; Ink, Paper and Rose repaint it ---------- */
+:root[data-ui=graphite][data-theme=dark]{--bg:#111214;--panel:#18191c;--panel2:#212226;--line:#2d2e33;--orb:#232428;--tb-bg:#0d0e10;--tb-line:#212226}
+:root[data-ui=graphite][data-theme=light]{color-scheme:light;--bg:#ecebe6;--panel:#fbfaf7;--panel2:#f0eee8;--line:#dcd9d0;--text:#1c1d21;--muted:#66676e;
+  --accent:#3b55c9;--hl:#1f2024;--on-hl:#f4f4f2;--good:#1b7a48;--bad:#c93b3b;--fire:#b8541a;--info:#2f63c9;
+  --edge:rgba(0,0,0,.1);--edge2:rgba(0,0,0,.22);--sheen:rgba(255,255,255,.85);--orb:#dedbd3;--lift:0 14px 30px rgba(40,36,25,.14);--shadow:0 18px 40px rgba(40,36,25,.14);--fxa:.45;--tb-bg:#e2e0d9;--tb-line:#d3d0c6}
+:root[data-ui=graphite][data-theme=rose]{color-scheme:light;--bg:#fbe8ee;--panel:#fff6f8;--panel2:#fbdde6;--line:#efc2d0;--text:#4a1a2b;--muted:#8a5266;
+  --accent:#c2245d;--hl:#4a1a2b;--on-hl:#fff6f8;--good:#1b7a48;--bad:#c93b3b;--fire:#b8541a;--info:#8c3fb8;--ink:#3b1626;
+  --p1:#f9d3df;--p2:#f3e1c9;--p3:#e8d3f2;--p4:#d5e6f2;--edge:rgba(74,26,43,.12);--edge2:rgba(74,26,43,.26);--sheen:rgba(255,255,255,.85);--orb:#f3d2de;
+  --lift:0 14px 30px rgba(160,50,90,.14);--shadow:0 18px 40px rgba(160,50,90,.16);--fx:#f9b8cc #f3d9b8 #dcc0ee #c9def0;--fxa:.5;--tb-bg:#f6d6e0;--tb-line:#efc2d0}
+:root[data-ui=graphite]:is([data-theme=light],[data-theme=rose]) .btn:not(.ghost){box-shadow:0 8px 20px rgba(0,0,0,.12)}
+/* Default is dark here, so note covers and deck cards take app.css's dark treatment too */
+[data-ui=graphite][data-theme=default] .cov.def .c0{fill:hsl(var(--h) 32% 24%)}[data-ui=graphite][data-theme=default] .cov.def .c1{stroke:hsl(var(--h) 60% 75% / .3)}[data-ui=graphite][data-theme=default] .cov.def .ci{fill:hsl(var(--h) 60% 80% / .2)}
+[data-ui=graphite][data-theme=default] .dk-stack i{background:hsl(var(--h) 32% 28%);border-color:hsl(var(--h) 50% 62%);color:hsl(var(--h) 60% 86%)}

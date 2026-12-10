@@ -1,0 +1,141 @@
+/* Capri: the in-app companion. Her look comes straight from her own art: the Mainframe's near-black panels with clipped
+   corners and a cyan frame, red rules, yellow section heads, her Mainframe and Share Tech Mono faces. Fixed colours on purpose:
+   she keeps her Night City look in every Tempo theme. */
+@font-face{font-family:'Capri Mainframe';src:url(../assets/capri/fonts/CapriMainframe-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Capri Mono';src:url(../assets/capri/fonts/ShareTechMono-Regular.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'Capri UI';src:url(../assets/capri/fonts/BarlowSemiCondensed-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Capri UI';src:url(../assets/capri/fonts/BarlowSemiCondensed-SemiBold.ttf) format('truetype');font-weight:600;font-display:swap}
+:root{--cp-bg:#121417;--cp-panel:#11151c;--cp-deep:#0b0e13;--cp-cyan:#3ad6eb;--cp-cyan-d:#21707d;--cp-red:#e82440;--cp-yel:#f4b92d;--cp-green:#00e88a;--cp-ink:#e7edf3;--cp-dim:#8d97a6;
+  --cp-cut:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+
+/* ----- the stage: a layer over the app, clicks pass through except on her ----- */
+#capri{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;contain:strict}
+#capri .cp-me{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;-webkit-user-select:none;user-select:none}
+.cp-spr,.cp-over{position:absolute;left:0;top:0;background-repeat:no-repeat;pointer-events:none}
+.cp-me.flip .cp-spr,.cp-me.flip .cp-over{transform:scaleX(-1)}
+.cp-hit{position:absolute;pointer-events:auto;touch-action:none;cursor:grab;border-radius:40% 40% 20% 20%}
+.cp-me.held .cp-hit{cursor:grabbing}
+.cp-hit:focus-visible{outline:2px solid var(--cp-cyan);outline-offset:4px}
+.cp-me[data-tint=bubblegum] .cp-spr,.cp-me[data-tint=bubblegum] .cp-over,.cp-fx[data-tint=bubblegum]{filter:hue-rotate(-28deg) saturate(.8) brightness(1.18)}
+.cp-me[data-tint=cyan] .cp-spr,.cp-me[data-tint=cyan] .cp-over,.cp-fx[data-tint=cyan]{filter:hue-rotate(190deg) saturate(1.2) brightness(1.05)}
+.cp-me[data-tint=royal] .cp-spr,.cp-me[data-tint=royal] .cp-over,.cp-fx[data-tint=royal]{filter:hue-rotate(-75deg) saturate(1.1)}
+.cp-me[data-tint=toxic] .cp-spr,.cp-me[data-tint=toxic] .cp-over,.cp-fx[data-tint=toxic]{filter:hue-rotate(95deg) saturate(1.3) brightness(1.1)}
+.cp-fx{position:absolute;pointer-events:none}
+.cp-click{position:fixed;z-index:41;pointer-events:none;background-repeat:no-repeat}
+
+/* ----- speech bubble: her chat box ----- */
+.cp-say{position:absolute;pointer-events:auto;width:min(320px,calc(100vw - 32px));padding:12px 14px 12px 22px;background:var(--cp-deep);
+  clip-path:var(--cp-cut);color:var(--cp-cyan);font:14px/1.45 'Capri Mono',Consolas,monospace;
+  opacity:0;transform:translateY(8px);transition:opacity .16s,transform .22s cubic-bezier(.22,1,.36,1),visibility 0s .22s;visibility:hidden}
+.cp-say::before{content:'';position:absolute;left:10px;top:12px;bottom:12px;width:3px;background:var(--cp-red)}
+.cp-say::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(58,214,235,.035) 2px 3px);
+  box-shadow:inset 0 0 0 1.5px var(--cp-cyan)}
+/* the two clipped corners get their own diagonal stroke (the inset shadow cannot follow a clip-path) */
+.cp-frame{position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(135deg,transparent 7.6px,var(--cp-cyan) 7.6px 9.3px,transparent 9.3px) top left/14px 14px no-repeat,linear-gradient(315deg,transparent 7.6px,var(--cp-cyan) 7.6px 9.3px,transparent 9.3px) bottom right/14px 14px no-repeat}
+.cp-say.on{opacity:1;transform:none;visibility:visible;transition:opacity .16s,transform .22s cubic-bezier(.22,1,.36,1)}
+.cp-say .you{color:var(--cp-dim);font-style:italic;margin-bottom:2px;word-break:break-word}
+.cp-say .her{word-break:break-word;min-height:1.45em}
+.cp-say .her b{color:var(--cp-red);font-weight:400}
+.cp-say .caret{display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--cp-cyan);animation:cpCaret 1s steps(1) infinite}
+.cp-say form{position:relative;z-index:1;display:flex;gap:8px;margin-top:8px}
+.cp-say input{flex:1;min-width:0;background:var(--cp-panel);border:1px solid var(--cp-cyan-d);color:var(--cp-ink);font:inherit;padding:6px 8px;outline:none}
+.cp-say input:focus{border-color:var(--cp-cyan);box-shadow:0 0 0 2px rgba(58,214,235,.25)}
+.cp-say input::placeholder{color:#5f6b7a}
+.cp-say button{background:var(--cp-panel);border:1px solid var(--cp-cyan-d);color:var(--cp-cyan);font:600 13px 'Capri UI',sans-serif;padding:0 10px;cursor:pointer}
+.cp-say button:hover,.cp-say button:focus-visible{border-color:var(--cp-cyan);outline:none}
+.cp-tail{position:absolute;width:14px;height:14px;background:var(--cp-deep);border:solid var(--cp-cyan);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none;opacity:0;transition:opacity .16s}
+.cp-say.on+.cp-tail{opacity:1}
+@keyframes cpCaret{50%{opacity:0}}
+
+/* the TYPE pill under her (her art's pencil chip) */
+.cp-pill{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:6px;height:28px;padding:0 12px 0 10px;background:var(--cp-deep);border:1.5px solid var(--cp-red);
+  box-shadow:0 0 0 1.5px var(--cp-cyan-d);border-radius:14px;color:var(--cp-ink);font:600 11px/1 'Capri UI',sans-serif;letter-spacing:.08em;cursor:pointer;opacity:0;transform:scale(.85);transition:opacity .15s,transform .2s cubic-bezier(.34,1.56,.64,1)}
+.cp-pill svg{width:13px;height:13px}
+#capri.hover .cp-pill,.cp-pill:focus-visible{opacity:1;transform:none;outline:none}
+.cp-pill:focus-visible{border-color:var(--cp-cyan)}
+
+/* ----- full-window moments: intros, the heart, the close-up ----- */
+.cp-scene{position:fixed;inset:0;z-index:290;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.cp-scene img{width:100%;height:100%;object-fit:cover}
+.cp-scene.heart img{width:min(100%,1100px);height:auto;object-fit:contain;opacity:.92}
+.cp-scene.close img{opacity:.9}
+.cp-scene.fade{animation:cpFade .5s ease forwards}
+@keyframes cpFade{to{opacity:0}}
+
+/* ----- her desk + Mainframe ----- */
+.modal.cp-desk{width:min(760px,calc(100vw - 32px));max-width:none;padding:0;background:var(--cp-bg);color:var(--cp-ink);border:0;border-radius:0;clip-path:var(--cp-cut);
+  box-shadow:inset 0 0 0 1.5px var(--cp-cyan);font:15px/1.5 'Capri UI','Segoe UI',sans-serif}
+.cp-desk .x{color:var(--cp-dim);top:14px;right:14px}
+.cp-desk .x:hover{color:var(--cp-ink);background:transparent}
+.cp-dh{display:flex;align-items:center;gap:14px;padding:18px 56px 14px 22px}
+.cp-dh img{width:48px;height:48px;object-fit:cover;object-position:50% 20%;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);background:#1a1d24}
+.cp-dh h2{font:700 24px/1 'Capri Mainframe','Capri UI',sans-serif;letter-spacing:.04em;margin:0;color:var(--cp-ink)}
+.cp-dh small{display:block;margin-top:4px;color:var(--cp-dim);font:13px 'Capri Mono',monospace}
+.cp-tabs{display:flex;gap:2px;padding:4px 14px 0;overflow-x:auto;scrollbar-width:none}
+.cp-tabs button{display:grid;justify-items:center;gap:4px;min-width:78px;padding:8px 10px 10px;background:none;border:0;border-bottom:2px solid transparent;color:var(--cp-dim);font:600 13px 'Capri UI',sans-serif;cursor:pointer}
+.cp-tabs button img{width:34px;height:34px;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.cp-tabs button[aria-selected=true]{color:var(--cp-ink);border-bottom-color:var(--cp-red)}
+.cp-tabs button:hover img,.cp-tabs button[aria-selected=true] img{transform:translateY(-2px) rotate(-4deg)}
+.cp-tabs button:focus-visible{outline:2px solid var(--cp-cyan);outline-offset:-2px}
+.cp-body{padding:18px 22px 22px;max-height:min(62vh,560px);overflow:auto;border-top:1px solid #22303a}
+.cp-sec{position:relative;padding:2px 0 2px 16px;margin-bottom:22px}
+.cp-sec:last-child{margin-bottom:0}
+.cp-sec::before{content:'';position:absolute;left:0;top:2px;bottom:2px;width:3px;background:var(--cp-red)}
+.cp-sec h3{margin:0 0 10px;font:700 15px/1 'Capri Mono',monospace;color:var(--cp-yel);letter-spacing:.06em}
+.cp-sec p{color:var(--cp-dim);margin:0 0 10px}
+.cp-sec .cp-big{font:700 19px/1.2 'Capri Mono',monospace;color:var(--cp-ink);margin-bottom:2px}
+.cp-sec .cp-ok{display:inline-flex;align-items:center;gap:6px;color:var(--cp-green);font:13px 'Capri Mono',monospace}
+.cp-sec .cp-ok::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.cp-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cp-btn{min-height:34px;padding:0 16px;background:var(--cp-panel);border:1px solid #2c3a46;color:var(--cp-ink);font:600 14px 'Capri UI',sans-serif;cursor:pointer;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.cp-btn:hover{border-color:var(--cp-cyan-d)}
+.cp-btn:focus-visible{outline:2px solid var(--cp-cyan);outline-offset:-3px}
+.cp-btn.on{border-color:var(--cp-cyan);color:var(--cp-cyan);box-shadow:inset 0 0 0 1px var(--cp-cyan)}
+.cp-btn.red{color:#ff5d73;border-color:#5a1a24}
+.cp-radio{display:grid;gap:6px}
+.cp-radio button{display:flex;align-items:baseline;gap:10px;background:none;border:0;padding:4px 0;color:var(--cp-dim);font:15px 'Capri UI',sans-serif;text-align:left;cursor:pointer}
+.cp-radio button b{color:var(--cp-ink);font:700 14px 'Capri Mono',monospace;letter-spacing:.04em;min-width:130px}
+.cp-radio button::before{content:'';flex:none;width:12px;height:12px;border-radius:50%;border:1.5px solid #4a5868;transform:translateY(1px)}
+.cp-radio button[aria-checked=true]::before{border-color:var(--cp-cyan);background:radial-gradient(var(--cp-cyan) 0 3px,transparent 3.5px)}
+.cp-radio button:focus-visible{outline:2px solid var(--cp-cyan);outline-offset:2px}
+.cp-sw{display:flex;gap:8px;flex-wrap:wrap}
+.cp-sw button{display:grid;gap:5px;justify-items:center;background:var(--cp-panel);border:1px solid #2c3a46;padding:8px 10px;color:var(--cp-dim);font:12px 'Capri UI',sans-serif;cursor:pointer}
+.cp-sw button i{width:44px;height:12px;background:var(--a);box-shadow:inset -14px 0 var(--b)}
+.cp-sw button[aria-pressed=true]{border-color:var(--cp-cyan);color:var(--cp-ink)}
+.cp-sw button:focus-visible{outline:2px solid var(--cp-cyan);outline-offset:2px}
+.cp-jobs{display:grid;gap:10px}
+.cp-job{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--cp-panel);border:1px solid #22303a}
+.cp-job .bar{flex:none;width:110px;height:6px;background:#22303a}
+.cp-job .bar i{display:block;height:100%;background:var(--cp-cyan);box-shadow:0 0 8px var(--cp-cyan)}
+.cp-job.done{border-color:#1f5f45}.cp-job.done .bar i{background:var(--cp-green);box-shadow:0 0 8px var(--cp-green)}
+.cp-job span{flex:1;min-width:0}
+.cp-job small{color:var(--cp-dim);font:12px 'Capri Mono',monospace}
+.cp-job img{width:30px;height:30px}
+.cp-diary{display:grid;gap:14px}
+.cp-day h4{margin:0 0 6px;font:13px 'Capri Mono',monospace;color:var(--cp-yel)}
+.cp-day p{margin:0 0 4px;color:var(--cp-ink);font:16px/1.45 'Capri UI',sans-serif}
+.cp-day p::before{content:'> ';color:var(--cp-red);font-family:'Capri Mono',monospace}
+.cp-mem{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.cp-mem li{display:flex;gap:10px;align-items:center;padding:8px 10px;background:var(--cp-panel);border:1px solid #22303a}
+.cp-mem li span{flex:1;min-width:0;word-break:break-word}
+.cp-mem li small{color:var(--cp-dim);font:12px 'Capri Mono',monospace}
+.cp-mem li button{background:none;border:0;color:var(--cp-dim);cursor:pointer;padding:4px;font-size:16px;line-height:1}
+.cp-mem li button:hover,.cp-mem li button:focus-visible{color:#ff5d73;outline:none}
+.cp-stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.cp-stk div{display:grid;justify-items:center;gap:6px;padding:12px 6px;background:var(--cp-panel);border:1px solid #22303a;text-align:center;font:12px 'Capri Mono',monospace;color:var(--cp-dim)}
+.cp-stk img{width:56px;height:56px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.cp-stk div:hover img{transform:rotate(-8deg) scale(1.08)}
+.cp-stk .lock img{filter:grayscale(1) brightness(.35)}
+.cp-files{display:grid;gap:6px}
+.cp-files button{display:flex;gap:10px;align-items:center;padding:8px 10px;background:var(--cp-panel);border:1px solid #22303a;color:var(--cp-ink);font:15px 'Capri UI',sans-serif;text-align:left;cursor:pointer}
+.cp-files button:hover,.cp-files button:focus-visible{border-color:var(--cp-cyan-d);outline:none}
+.cp-files button small{margin-left:auto;color:var(--cp-dim);font:12px 'Capri Mono',monospace}
+.cp-empty{color:var(--cp-dim);font:14px 'Capri Mono',monospace;padding:10px 0}
+.cp-note{color:#6a7686;font:12px 'Capri Mono',monospace;margin-top:14px}
+
+/* shop card art for Capri */
+.ca-capri{position:relative;display:grid;place-items:end center;width:100%;height:100%;background:radial-gradient(circle at 50% 110%,rgba(232,36,64,.35),transparent 60%),#0d1016;overflow:hidden}
+.ca-capri img{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 0 12px rgba(232,36,64,.35))}
+.ca-capri::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,rgba(58,214,235,.05) 2px 3px)}
+
+@media (prefers-reduced-motion:reduce){.cp-say,.cp-pill,.cp-tabs button img,.cp-stk img{transition:none}.cp-say .caret{animation:none}}

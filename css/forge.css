@@ -1,0 +1,445 @@
+/* Ember Glide (shop theme, id "forge"): royal blue and warm coral on cream, 60-30-10. Cream and sand stay neutral (60),
+   royal blue carries headers, the nav rail, progress tracks and secondary tiles (30), coral is only for buttons, badges
+   and rewards (10). Green and red appear only as right/wrong feedback. Type: Baloo 2 headlines, Fredoka for the playful
+   UI voice (buttons, chips, nav), DM Sans for reading, Inter for numbers, labels and all of Settings.
+   Layout: the sidebar rests as a 76px icon rail and glides open over the page on hover or keyboard focus; the Home,
+   To-do and Calendar side panels rest as a 16px lip on the right edge and glide in the same way. Gutters are symmetric,
+   so the page column stays centred on the screen in every state (rail open, panel open, sidebar hidden).
+   Motion: transform and opacity only; ease-out (--out) to enter, --glide for panels, scale(.97) to press, springs only for
+   rewards. Icons: .emo glyphs are swapped for the drawn set in assets/icons/glide. Loaded on demand by js/themes.js. */
+:root[data-ui=forge]{--ui:forge;color-scheme:light;
+  --royal:#3B82F6;--royal-ink:#2B6DEF;--royal-deep:#1D4ED8;--royal-200:#BBD4FD;--royal-100:#DCE8FE;--royal-50:#EEF4FF;
+  --coral:#FF6B6B;--coral-ink:#B83A35;--coral-100:#FFE3DF;--coral-50:#FFF1EE;--honey:#FFB547;--cream:#FFFDF9;--charcoal:#27272A;
+  --bg:#F6F2EB;--panel:#FFFDF9;--panel2:#F1ECE3;--line:#E7DFD2;--text:#27272A;--muted:#68635D;
+  --accent:#2563EB;--hl:#2B6DEF;--on-hl:#FFFDF9;--shade:rgba(43,109,239,.28);--good:#15803D;--bad:#D92D20;--fire:#E8545A;--info:#2563EB;
+  --p1:#FFF1EE;--p2:#EEF4FF;--p3:#EEF4FF;--p4:#EEF4FF;--ink:#27272A;--violet:#6D5BD0;--violet-50:#F0EDFD;--honey-ink:#8A5300;--honey-50:#FFF4DF;
+  --r:22px;--rb:15px;
+  --shadow:0 26px 60px -26px rgba(64,48,28,.34),0 2px 8px rgba(64,48,28,.06);
+  --card-shadow:0 1px 2px rgba(64,48,28,.05),0 16px 34px -26px rgba(64,48,28,.28);
+  --sheet-shadow:-28px 0 64px -26px rgba(64,48,28,.4),0 30px 60px -34px rgba(64,48,28,.34);
+  --coral-glow:rgba(255,107,107,.6);
+  --display:'Baloo 2','Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;
+  --round:'Fredoka','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;
+  --font:'DM Sans','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;
+  --data:'Inter','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;--mono:var(--data);
+  --out:cubic-bezier(.22,1,.36,1);--glide:cubic-bezier(.32,.72,0,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --rail-bg:linear-gradient(180deg,#2B6DEF 0%,#2563EB 58%,#2158D8 100%);--rail-solid:#2563EB;--rail-fg:#FFFDF9;--rail-row:rgba(255,253,249,.12);--rail-chip:#FFFDF9;--rail-chip-fg:#2563EB;
+  --sheet:#FFFDF9;--grip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='44'%3E%3Crect width='4' height='44' rx='2' fill='%23BBD4FD'/%3E%3C/svg%3E");
+  --amb1:rgba(59,130,246,.16);--amb2:rgba(255,107,107,.12);
+  --fx:#3B82F6 #FF6B6B #FFB547;--fxa:.001;--tb-bg:#EFE9DF;--tb-line:#E2D9CB}
+
+/* ---------- type ---------- */
+[data-ui=forge] body{font-family:var(--font);font-feature-settings:'ss01' 0}
+[data-ui=forge] :is(h1,h2,.serif){font-family:var(--display);font-weight:700;letter-spacing:-.005em;line-height:1.12}
+[data-ui=forge] h1{font-size:clamp(28px,2.6vw,38px);font-weight:800}
+[data-ui=forge] h2{font-size:20px}
+[data-ui=forge] :is(h1,h2) :is(.btn,button,small,.muted,.chip){font-family:var(--font);font-weight:500}
+[data-ui=forge] :is(.btn,.chip,.tagc,.seg button,.nf-chip,.shp-tab,.back,.co-h b,.mu-sw){font-family:var(--round)}
+[data-ui=forge] :is(.mono,.tmr-t,.now-t,.ev time,.pbar span,.kbd,kbd){font-variant-numeric:tabular-nums}
+/* Settings and dense data read in one clean face */
+[data-ui=forge] .set{--display:var(--data);--round:var(--data);--font:var(--data);font-family:var(--data)}
+[data-ui=forge] .set{max-width:none}
+[data-ui=forge] .set .card>h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+
+/* ---------- ground: cream with two slow light pools (transform only); themefx's old Forge sparks are switched off ---------- */
+[data-ui=forge] body{background:var(--bg)}
+[data-ui=forge] body>canvas{display:none}
+[data-ui=forge] body::before,[data-ui=forge] body::after{content:'';position:fixed;z-index:-1;border-radius:50%;pointer-events:none;will-change:transform}
+[data-ui=forge] body::before{width:64vmax;height:52vmax;right:-20vmax;top:-26vmax;background:radial-gradient(closest-side,var(--amb1),transparent);animation:gl-drift 42s ease-in-out infinite alternate}
+[data-ui=forge] body::after{width:52vmax;height:44vmax;left:-18vmax;bottom:-24vmax;background:radial-gradient(closest-side,var(--amb2),transparent);animation:gl-drift2 54s ease-in-out infinite alternate}
+
+/* ---------- shell (window and tablet widths): symmetric gutters keep the page centred; the rail and side panels are overlays ---------- */
+@media (min-width:601px){
+  [data-ui=forge] #app{--rail:76px;--railx:252px;--gx:96px;--mw:1160px}
+  [data-ui=forge] #app.side-off{--gx:30px}
+  html[data-ui=forge] #app:not(.focused):not(.notesfull){grid-template-columns:minmax(0,1fr);grid-template-rows:64px minmax(0,1fr)}
+  html[data-ui=forge][data-ui] #app.side-off:not(.focused):not(.notesfull){grid-template-columns:minmax(0,1fr)!important}
+  html[data-ui=forge] #app:not(.focused):not(.notesfull)>#top{grid-area:1/1/2/-1}
+  html[data-ui=forge] #app:not(.focused):not(.notesfull)>#page{grid-area:2/1/3/-1}
+  /* both bars reserve the same scrollbar gutters, so their content edges line up and stay centred */
+  html[data-ui=forge] #app #top{padding:0 max(var(--gx),calc((100% - var(--mw))/2));overflow:hidden;scrollbar-gutter:stable both-edges;transition:padding .46s var(--out)}
+  html[data-ui=forge] #app #page{padding:4px max(var(--gx),calc((100% - var(--mw))/2)) calc(var(--pbar) + 26px);scrollbar-gutter:stable both-edges;transition:padding .46s var(--out)}
+  html[data-ui=forge] #app #page.flush{padding:0 var(--gx) 14px}
+
+  /* the rail: one 252px plate parked 176px off-screen; its children ride the opposite way, so they stand still while the
+     plate glides and its clip edge sweeps the labels into view */
+  html[data-ui=forge] #app:not(.focused):not(.notesfull) #side{position:absolute;inset:0 auto 0 0;z-index:40;width:var(--railx);min-width:0;padding:14px 0 12px;gap:2px;align-items:stretch;border:0;
+    background:var(--rail-bg);color:var(--rail-fg);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;
+    transform:translateX(calc(var(--rail) - var(--railx)));box-shadow:1px 0 0 rgba(29,78,216,.5),8px 0 26px -16px rgba(29,78,216,.55);
+    transition:transform .42s var(--glide) .18s,box-shadow .42s var(--out) .18s,opacity .3s var(--out),visibility 0s}
+  html[data-ui=forge] #app:not(.focused):not(.notesfull) #side::-webkit-scrollbar{display:none}
+  html[data-ui=forge] #app:not(.focused):not(.notesfull) #side :is(.logo,.nav-h,.nav,.me){transform:translateX(calc(var(--railx) - var(--rail)));transition:transform .42s var(--glide) .18s}
+  html[data-ui=forge] #app:not(.mini):not(.side-off):not(.focused):not(.notesfull) #side:is(:hover,:focus-within),
+  html[data-ui=forge] #app:not(.mini):not(.side-off):not(.focused):not(.notesfull):has(>#sideTab:hover)>#side{transform:none;box-shadow:1px 0 0 rgba(29,78,216,.5),26px 0 60px -20px rgba(29,59,140,.45);transition-delay:.05s}
+  html[data-ui=forge] #app:not(.mini):not(.side-off):not(.focused):not(.notesfull) #side:is(:hover,:focus-within) :is(.logo,.nav-h,.nav,.me),
+  html[data-ui=forge] #app:not(.mini):not(.side-off):not(.focused):not(.notesfull):has(>#sideTab:hover)>#side :is(.logo,.nav-h,.nav,.me){transform:none;transition-delay:.05s}
+  html[data-ui=forge] #app.side-off:not(.focused):not(.notesfull) #side{transform:translateX(calc(-100% - 28px))}
+  html[data-ui=forge] #app:is(.side-off,.sliding) #side{width:var(--railx);min-width:0}
+  /* rail contents */
+  [data-ui=forge] #side :is(.lbl,.nav-h,.me .grow){display:block}
+  [data-ui=forge] #side .lbl{opacity:0;white-space:nowrap;transition:opacity .14s var(--out)}
+  [data-ui=forge] #side .logo{flex:none;gap:12px;padding:0 0 10px 15px;font:800 23px/1 var(--display);color:var(--cream);align-items:center}
+  [data-ui=forge] #side .logo>.ember{box-sizing:content-box;padding:6px;border-radius:15px;background:var(--rail-chip);box-shadow:0 8px 18px -8px rgba(15,40,120,.7)}
+  [data-ui=forge] #side .logo .sidetog{margin:0 12px 0 auto;width:34px;height:34px;color:var(--rail-fg);opacity:0;transition:opacity .14s var(--out),background-color .15s}
+  [data-ui=forge] #side .logo .sidetog:hover{background:var(--rail-row)}
+  [data-ui=forge] #side .nav-h{position:relative;flex:none;height:20px;margin:3px 0 2px;padding:0 0 0 64px;font:600 10.5px/20px var(--round);letter-spacing:.14em;text-transform:uppercase;color:transparent;white-space:nowrap;transition:color .2s var(--out)}
+  [data-ui=forge] #side .nav-h::before{content:'';position:absolute;left:29px;top:9px;width:18px;height:2px;border-radius:2px;background:var(--rail-fg);opacity:.32}
+  [data-ui=forge] #side nav>.nav-h:first-child{display:none}
+  [data-ui=forge] #app #side .nav{flex:none;width:auto;height:42px;margin:0 12px 0 15px;padding:0 12px 0 0;gap:14px;border-radius:14px;justify-content:flex-start;color:var(--rail-fg);font:500 15px/1 var(--round);background:none}
+  [data-ui=forge] #side .nav .ic{box-sizing:content-box;width:20px;height:20px;padding:11px 13px;border-radius:14px;opacity:.88;transition:background-color .18s var(--out),color .18s,opacity .18s,transform .2s var(--out);animation:none}
+  [data-ui=forge] #side .nav::before{content:'';position:absolute;inset:0;z-index:-1;width:auto;border-radius:14px;background:var(--rail-row);opacity:0;animation:none;transition:opacity .18s var(--out)}
+  [data-ui=forge] #app:not(.mini) #side .nav:is(:hover,:focus-visible)::before{opacity:1}
+  [data-ui=forge] #side .nav:hover .ic{opacity:1;background:var(--rail-row)}
+  [data-ui=forge] #side .nav:active .ic{transform:scale(.92)}
+  [data-ui=forge] #side .nav.on{font-weight:600}
+  [data-ui=forge] #side .nav.on .ic{opacity:1;background:var(--rail-chip);color:var(--rail-chip-fg);box-shadow:0 8px 16px -8px rgba(15,40,120,.75)}
+  [data-ui=forge] #side .nav.on::after{content:'';position:absolute;left:-15px;top:50%;width:4px;height:18px;margin-top:-9px;border-radius:0 4px 4px 0;background:var(--coral)}
+  [data-ui=forge] #side .nav .cnt{display:grid;place-items:center;position:absolute;left:41px;top:3px;min-width:17px;height:17px;margin:0;padding:0 5px;border-radius:9px;font:700 10px/1 var(--data);background:var(--coral);color:var(--charcoal);box-shadow:0 0 0 2px var(--rail-solid)}
+  [data-ui=forge] #side .nav .cnt.lockc{padding:0 3px}
+  [data-ui=forge] #side .me{flex:none;width:auto;margin:auto 12px 0 17px;padding:2px 0;gap:12px;border:0;border-radius:14px;color:var(--rail-fg);background:none}
+  [data-ui=forge] #side .me .ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--honey));color:var(--charcoal);font-family:var(--display);box-shadow:0 0 0 3px rgba(255,253,249,.22)}
+  [data-ui=forge] #side .me.on .ava{box-shadow:0 0 0 3px var(--cream)}
+  [data-ui=forge] #side .me .grow{opacity:0;transition:opacity .14s var(--out);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  [data-ui=forge] #side .me small{color:var(--rail-fg);opacity:.72}
+  /* open: labels fade in behind the sweeping edge */
+  [data-ui=forge] #app:not(.mini) #side:is(:hover,:focus-within) :is(.lbl,.me .grow,.logo .sidetog),
+  [data-ui=forge] #app:not(.mini):has(>#sideTab:hover) #side :is(.lbl,.me .grow,.logo .sidetog){opacity:1;transition:opacity .24s var(--out) .1s}
+  [data-ui=forge] #app:not(.mini) #side:is(:hover,:focus-within) .nav-h,[data-ui=forge] #app:not(.mini):has(>#sideTab:hover) #side .nav-h{color:rgba(255,253,249,.66)}
+  [data-ui=forge] #app:not(.mini) #side:is(:hover,:focus-within) .nav.on::before{opacity:.7}
+  [data-ui=forge] #side :focus-visible{outline-color:var(--cream)}
+  /* collapsed for good (the logo's toggle): icons only, no glide; the toggle sits under the logo */
+  [data-ui=forge] #app.mini #side .logo{flex-direction:column;align-items:flex-start;gap:6px}
+  [data-ui=forge] #app.mini #side .logo .sidetog{opacity:1;margin:0 0 0 6px}
+  [data-ui=forge] #app.mini #side .logo .lbl{display:none}
+
+  /* the sidebar's hide tab rides the rail's edge, and the open plate's edge while it is out */
+  html[data-ui=forge] #sideTab{grid-column:1/-1;right:auto;left:calc(var(--rail) - 11px);z-index:41;
+    transition:opacity .2s var(--out),color .15s,border-color .15s,translate .42s var(--glide) .18s,left .42s var(--glide),scale .16s var(--spring)}
+  html[data-ui=forge] #app:not(.mini):not(.side-off) #side:is(:hover,:focus-within)~#sideTab,html[data-ui=forge] #app:not(.mini):not(.side-off) #sideTab:hover{translate:calc(var(--railx) - var(--rail)) 0;opacity:.92;transition-delay:0s,0s,0s,.05s,0s,0s}
+  html[data-ui=forge] #app.side-off #sideTab{left:8px}
+
+  /* the music dock: a floating pill centred under the page column */
+  html[data-ui=forge] #app:not(.focused):not(.notesfull) #player{width:min(940px,calc(100% - 2 * var(--gx)));margin:0 auto 14px;padding:8px 14px 8px 10px;border-radius:24px;
+    border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 24px 50px -22px rgba(64,48,28,.42),0 2px 6px rgba(64,48,28,.06)}
+
+  /* side panels (Home overview, To-do helpers): a sheet parked on the right edge, a 16px lip showing. Calendar keeps its day list in view. */
+  [data-ui=forge] #page:not(.tidy) :is(.home>.rail,.todo>.todo-side){position:absolute;z-index:35;top:74px;right:12px;bottom:max(14px,calc(var(--pbar) - 4px));width:min(332px,calc(100vw - 150px));
+    display:flex;flex-direction:column;gap:0;margin:0;padding:6px 18px 12px 26px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;
+    border:1px solid var(--line);border-radius:26px;background:var(--grip) 9px 50%/4px 44px no-repeat,var(--sheet);box-shadow:-6px 0 18px -12px rgba(64,48,28,.3);
+    transform:translateX(calc(100% + 12px - 16px));transition:transform .44s var(--glide) .24s,box-shadow .44s var(--out) .24s}
+  [data-ui=forge] #page:not(.tidy) :is(.home>.rail,.todo>.todo-side):is(:hover,:focus-within){transform:none;box-shadow:var(--sheet-shadow);transition-delay:.04s}
+  [data-ui=forge] :is(.home,.todo){grid-template-columns:minmax(0,1fr)}
+  [data-ui=forge] .cal{height:calc(100% - 66px)}
+  [data-ui=forge] :is(.home>.rail,.todo>.todo-side)>.card{flex:none;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:16px 2px;animation:none}
+  [data-ui=forge] :is(.home>.rail,.todo>.todo-side)>.card:last-child{border-bottom:0}
+  [data-ui=forge] .cal>.aux{padding-top:18px}
+  [data-ui=forge] .home>.rail .now-w{padding:14px 2px 16px}
+}
+/* a window wide enough to hold the panel beside the centred page keeps it out */
+@media (min-width:1880px){[data-ui=forge] #page:not(.tidy) :is(.home>.rail,.todo>.todo-side){transform:none}}
+@media (min-width:601px) and (max-width:1024px){[data-ui=forge] #app{--rail:68px;--gx:84px}[data-ui=forge] #app #side .nav{margin-left:11px}[data-ui=forge] #side .logo{padding-left:11px}[data-ui=forge] #side .me{margin-left:13px}[data-ui=forge] #side .nav.on::after{left:-11px}[data-ui=forge] #side .nav-h::before{left:25px}}
+/* shorter windows: the rail tightens so every item fits without scrolling */
+@media (min-width:601px) and (max-height:960px){[data-ui=forge] #app #side .nav{height:37px}[data-ui=forge] #side .nav .ic{padding:8px 13px}[data-ui=forge] #side .nav-h{height:14px;line-height:14px;margin:1px 0}[data-ui=forge] #side .nav-h::before{top:6px}[data-ui=forge] #side .logo{padding-bottom:6px}[data-ui=forge] #side .me .ava{width:38px;height:38px}}
+@media (min-width:601px) and (max-height:820px){[data-ui=forge] #app #side .nav{height:31px}[data-ui=forge] #side .nav .ic{padding:6px 13px;width:19px;height:19px}[data-ui=forge] #side .nav-h{height:8px;margin:0}[data-ui=forge] #side .nav-h::before{top:3px}[data-ui=forge] #side .nav .cnt{top:0}[data-ui=forge] #side .logo>.ember{padding:4px;width:28px;height:28px}[data-ui=forge] #side .me .ava{width:34px;height:34px}}
+/* phones: app.css turns the sidebar into a strip on top; it keeps the rail colours */
+@media (max-width:600px){[data-ui=forge] #side{background:var(--rail-bg);color:var(--rail-fg);border:0}[data-ui=forge] #side .nav{color:var(--rail-fg)}[data-ui=forge] #side .nav.on{background:var(--rail-chip);color:var(--rail-chip-fg)}[data-ui=forge] #side .nav:hover{background:var(--rail-row)}[data-ui=forge] #side .nav.on::before,[data-ui=forge] #side .nav-h{display:none}}
+
+/* ---------- top bar ---------- */
+[data-ui=forge] #top{gap:8px}
+[data-ui=forge] .search{height:42px;padding:0 8px 0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);box-shadow:0 1px 2px rgba(64,48,28,.05);font-size:14px;transition:border-color .18s var(--out),box-shadow .18s var(--out)}
+[data-ui=forge] .search:hover{transform:none;border-color:var(--royal-200);box-shadow:0 0 0 4px var(--royal-50)}
+@container (max-width:980px){[data-ui=forge] #top .search{width:42px;padding:0;justify-content:center;flex:none}}
+[data-ui=forge] .hl{border-radius:10px;padding:0 .18em}
+[data-ui=forge] kbd{border:0;border-radius:999px;background:var(--panel2);padding:3px 8px;font:600 11px var(--data);color:var(--muted)}
+[data-ui=forge] .tagc{height:38px;padding:0 12px;gap:6px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:700 15px/1 var(--display);white-space:nowrap;transition:transform .2s var(--out),border-color .15s,box-shadow .2s var(--out)}
+[data-ui=forge] .tagc:hover{transform:translateY(-1px);border-color:var(--royal-200);box-shadow:0 8px 18px -12px rgba(43,109,239,.5)}
+[data-ui=forge] .tagc:active{transform:scale(.97)}
+[data-ui=forge] #top .tagc:has(.e-flame){background:var(--coral-50);border-color:var(--coral-100)}
+[data-ui=forge] #top .tagc:has(.e-flame)>span[aria-hidden]{opacity:1!important;display:inline-flex;align-items:center;gap:3px;margin-left:4px;font:600 13px var(--data);color:var(--muted)}
+[data-ui=forge] #top .tagc:not(:has(.emo)){background:var(--royal-50);border-color:var(--royal-100);color:var(--accent);font:700 14px/1 var(--round);letter-spacing:.04em}
+[data-ui=forge] #top .tagc .emo{font-size:16px}
+[data-ui=forge] #top .icb{width:38px;height:38px;border-radius:50%}
+[data-ui=forge] .icb{border-radius:12px;transition:background-color .15s,color .15s,transform .16s var(--out)}
+[data-ui=forge] .icb:hover{background:var(--panel2);color:var(--text)}
+[data-ui=forge] .icb:active{transform:scale(.92)}
+[data-ui=forge] .icb.on{background:var(--royal-50);color:var(--accent)}
+[data-ui=forge] .badge{top:3px;right:3px;min-width:17px;height:17px;border-radius:9px;background:var(--coral);color:var(--charcoal);font:700 10px var(--data);box-shadow:0 0 0 2px var(--bg)}
+
+/* ---------- pieces ---------- */
+[data-ui=forge] .card{padding:20px 22px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);box-shadow:var(--card-shadow)}
+[data-ui=forge] .card>h2{font-size:21px;margin-bottom:12px}
+[data-ui=forge] .btn{border-radius:var(--rb);background:var(--coral);color:var(--charcoal);font:600 15px/1.1 var(--round);letter-spacing:.005em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 22px -12px var(--coral-glow);transition:transform .16s var(--out),box-shadow .2s var(--out),filter .2s}
+[data-ui=forge] .btn:hover{transform:translateY(-1px);filter:saturate(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 26px -12px var(--coral-glow),0 0 0 4px var(--coral-100)}
+[data-ui=forge] .btn:active{transform:scale(.97);transition-duration:.08s;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 10px -6px var(--coral-glow)}
+[data-ui=forge] :is(.btn.ghost,.btn.sm.ghost){background:var(--panel);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
+[data-ui=forge] .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--royal-200),0 8px 18px -14px rgba(43,109,239,.6)}
+[data-ui=forge] .btn.ghost:active{box-shadow:inset 0 0 0 1.5px var(--royal-200)}
+[data-ui=forge] .btn.sm{min-height:34px;padding:6px 13px;border-radius:12px;font-size:13.5px}
+[data-ui=forge] .btn.big{min-height:50px;padding:12px 22px;border-radius:17px;font-size:16px}
+[data-ui=forge] .btn.good{background:var(--good);color:#fff}[data-ui=forge] .btn.danger{background:var(--bad);color:#fff}
+[data-ui=forge] .ripple{background:rgba(255,255,255,.4)}
+[data-ui=forge] .chip{padding:6px 11px;border:0;border-radius:999px;background:var(--royal-50);color:var(--accent);font:600 12.5px/1 var(--round);text-transform:none;letter-spacing:.01em}
+[data-ui=forge] label.f{font:600 13px var(--round);text-transform:none;letter-spacing:.005em;color:var(--muted)}
+[data-ui=forge] .inp{border-radius:14px;border:1.5px solid var(--line);background:var(--panel);transition:border-color .16s var(--out),box-shadow .16s var(--out)}
+[data-ui=forge] .inp:focus{border-color:var(--royal);box-shadow:0 0 0 4px var(--royal-100)}
+[data-ui=forge] .seg{padding:4px;border-radius:999px;background:var(--panel2)}
+[data-ui=forge] .seg button{border-radius:999px;font-weight:500;transition:background-color .2s var(--out),color .2s,box-shadow .2s}
+[data-ui=forge] .seg button.on{background:var(--hl);color:var(--on-hl);box-shadow:0 6px 14px -8px var(--royal-deep)}
+[data-ui=forge] .tgl{border-radius:999px;background:var(--line)}[data-ui=forge] .tgl::after{border-radius:50%}
+[data-ui=forge] .tgl[aria-checked=true]{background:var(--hl)}
+[data-ui=forge] .pill{border-radius:999px;font:600 11.5px var(--data)}
+[data-ui=forge] .pill.today,[data-ui=forge] .pill.doneg,[data-ui=forge] .pill.lvl1{background:var(--royal-50);color:var(--accent)}
+[data-ui=forge] :is(.pill.soon,.pill.lvl2,.pill.lvl3){background:var(--coral-50);color:var(--coral-ink)}
+[data-ui=forge] .due{border-radius:999px;font-family:var(--data)}
+[data-ui=forge] .tick{border-radius:8px;border-color:var(--royal-200)}
+[data-ui=forge] .tick:hover{border-color:var(--royal)}
+[data-ui=forge] .tick.on{background:var(--hl);border-color:var(--hl)}[data-ui=forge] .tick.on::after{border-color:var(--cream)}
+[data-ui=forge] .task{border-radius:16px;border-color:var(--line);background:var(--panel);box-shadow:var(--card-shadow)}
+[data-ui=forge] .task:hover{border-color:var(--royal-200)}
+[data-ui=forge] .task.frog{border-color:var(--coral-100);box-shadow:inset 4px 0 0 var(--coral),var(--card-shadow)}
+[data-ui=forge] .strike path{stroke:var(--coral)}
+[data-ui=forge] :is(.ok-chip,.ck-have,.shp-own){color:var(--accent)}
+[data-ui=forge] .shp-badge.new{background:var(--hl)}
+[data-ui=forge] .q-best.hi{border-color:var(--coral);color:var(--coral-ink)}
+[data-ui=forge] .bat i{background:var(--royal)}
+[data-ui=forge] li.tk input{accent-color:var(--hl)}
+[data-ui=forge] .floatpt{color:var(--coral);text-shadow:0 2px 10px rgba(255,107,107,.35)}
+[data-ui=forge] .day em{color:var(--accent)}
+/* event categories: study blue, exam coral, to-do honey, life violet (green and red stay for answers) */
+[data-ui=forge] .dot{background:var(--royal)}[data-ui=forge] .dot.exam{background:var(--coral)}[data-ui=forge] .dot.task{background:var(--honey)}[data-ui=forge] .dot.life{background:var(--violet)}
+[data-ui=forge] .evc{background:var(--royal-50);color:var(--accent)}[data-ui=forge] .evc.exam{background:var(--coral-50);color:var(--coral-ink)}[data-ui=forge] .evc.task{background:var(--honey-50);color:var(--honey-ink)}[data-ui=forge] .evc.life{background:var(--violet-50);color:var(--violet)}
+[data-ui=forge] .evc.todo{background:var(--coral-50);color:var(--coral-ink)}
+[data-ui=forge] .vak .v i{background:var(--royal)}[data-ui=forge] .vak .a i{background:var(--coral)}[data-ui=forge] .vak .k i{background:var(--honey)}
+[data-ui=forge] :is(.mdv,.doc-body) mark{background:color-mix(in srgb,var(--honey) 55%,transparent);color:inherit}
+[data-ui=forge] :is(.mdv,.doc-body) b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--honey) 42%,transparent) 62%)}
+[data-ui=forge] .tmk{background:var(--honey);color:var(--charcoal)}
+[data-ui=forge] :focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+/* tiles, picks, options: lift a little on hover, settle in blue when chosen */
+[data-ui=forge] :where(.tile,.pick button,.qo,.lvb,.day,.nf-card,.deck,.nf-ask,.co-side,.ck,.lk-slot,.ach,.composer,.ns-file,.next,.gcard){border-width:1px;border-color:var(--line)}
+[data-ui=forge] :is(.tile,.pick button,.qo,.lvb){border-radius:18px;transition:transform .2s var(--out),border-color .16s,background-color .16s,box-shadow .2s var(--out)}
+[data-ui=forge] :is(.tile,.qo,.pick button,.lvb,.ach,.next,.nf-add,.deck,.nf-card,.shp-card,.gcard):hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(64,48,28,.45)}
+[data-ui=forge] :is(.tile,.qo,.pick button,.lvb,.next,.deck,.nf-card):active:not(:disabled){transform:scale(.98);transition-duration:.08s}
+[data-ui=forge] :is(.tile,.pick button).on{border-color:var(--royal);background:var(--royal-50);color:var(--text);box-shadow:0 0 0 3px var(--royal-100);transform:none}
+[data-ui=forge] :is(.tile,.pick button).on b{color:var(--accent)}
+[data-ui=forge] .tile .key,[data-ui=forge] .tile.on .key{border-radius:8px;font-family:var(--data)}
+[data-ui=forge] .tile.on .key{color:var(--accent);border-color:var(--royal-200)}
+[data-ui=forge] .lvb:hover:not(:disabled){border-color:var(--royal-200)}
+[data-ui=forge] .day{border-radius:14px;background:var(--panel)}
+[data-ui=forge] .day:hover{transform:translateY(-1px);border-color:var(--royal-200)}
+[data-ui=forge] .day.sel{border-color:var(--royal);box-shadow:0 0 0 3px var(--royal-100)}
+[data-ui=forge] .day.today>b>span{background:var(--hl);color:var(--on-hl);border-radius:999px;padding:1px 7px}
+[data-ui=forge] .cal-g>span{font-family:var(--data)}
+/* quiz: blue while choosing, green/red only for the verdict */
+[data-ui=forge] .qo{border-radius:16px;border-width:1.5px}
+[data-ui=forge] .qo .key{border-radius:9px;font-family:var(--data)}
+[data-ui=forge] .qo.on{border-color:var(--royal);background:var(--royal-50);box-shadow:none}
+[data-ui=forge] .qo.on .key{background:var(--hl);color:var(--on-hl)}
+[data-ui=forge] .qo.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 9%,var(--panel));box-shadow:inset 4px 0 0 var(--good)}
+[data-ui=forge] .qo.ok .key{background:var(--good);color:#fff}
+[data-ui=forge] .qo.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--panel));box-shadow:inset 4px 0 0 var(--bad)}
+[data-ui=forge] .qo.no .key{background:var(--bad);color:#fff}
+[data-ui=forge] .why{border-radius:16px}
+/* learn */
+[data-ui=forge] .unit{border-radius:26px;background:linear-gradient(118deg,var(--royal),var(--royal-ink) 55%,var(--royal-deep));color:var(--cream);box-shadow:0 22px 44px -26px var(--royal-deep)}
+[data-ui=forge] .unit .btn{background:var(--coral);color:var(--charcoal);box-shadow:0 10px 22px -12px rgba(0,0,0,.4)}
+[data-ui=forge] .unit .pbar{color:var(--cream)}[data-ui=forge] .unit .pbar div{background:rgba(255,253,249,.22)}[data-ui=forge] .unit .pbar b{background:var(--cream)}
+[data-ui=forge] .path>svg path{stroke:var(--royal-100)}
+[data-ui=forge] .pnode{border-radius:24px;border:1.5px solid var(--line);background:var(--panel);font-family:var(--display);box-shadow:0 10px 22px -16px rgba(64,48,28,.5);transition:transform .2s var(--out),box-shadow .2s var(--out)}
+[data-ui=forge] .pnode:hover{transform:translateY(-3px);box-shadow:0 16px 28px -16px rgba(64,48,28,.55)}
+[data-ui=forge] .pnode:active{transform:scale(.95)}
+[data-ui=forge] .pnode.done{background:var(--hl);color:var(--on-hl);border-color:transparent;box-shadow:0 12px 24px -14px var(--royal-deep)}
+[data-ui=forge] .pnode.cur{border-color:var(--coral);box-shadow:0 0 0 6px var(--coral-100),0 12px 24px -14px var(--coral-glow)}
+[data-ui=forge] .pnode.lock{box-shadow:none}
+[data-ui=forge] .pstart{background:var(--coral);color:var(--charcoal);font-family:var(--round)}[data-ui=forge] .pstart::after{background:var(--coral)}
+[data-ui=forge] :is(.pbar b,.lbar b,.ruler b,.pf-xp .bar i,.dk-bar i){background:var(--royal)}
+[data-ui=forge] :is(.pbar div,.lbar,.ruler,.dk-bar,.pf-xp .bar){background:var(--royal-100)}
+[data-ui=forge] .card.empty>h2{justify-content:center}
+[data-ui=forge] .co-side{border-radius:28px;box-shadow:var(--card-shadow)}
+[data-ui=forge] .co-pill{border-width:1px}
+[data-ui=forge] .co-pill.on{background:var(--hl);color:var(--on-hl);border-color:transparent;box-shadow:0 12px 22px -14px var(--royal-deep)}
+[data-ui=forge] .co-pill.on .co-ring{background:radial-gradient(closest-side,var(--hl) 74%,transparent 76%),conic-gradient(var(--cream) calc(var(--p)*1%),rgba(255,253,249,.28) 0)}
+/* cards, chat, notes, decks, shop, music */
+[data-ui=forge] .fc-face{border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);font-family:var(--display)}
+[data-ui=forge] .fc-back{background:linear-gradient(135deg,var(--royal),var(--royal-ink) 60%,var(--royal-deep));color:var(--cream);border-color:transparent}
+[data-ui=forge] :is(.boxes i,.bars .b i){background:linear-gradient(180deg,var(--royal),var(--royal-ink))}
+[data-ui=forge] .bars .b.today i{background:linear-gradient(180deg,#FF8A80,var(--coral));box-shadow:0 8px 18px -8px var(--coral-glow)}
+[data-ui=forge] .bars .b.zero i{background:var(--line)}
+[data-ui=forge] :is(.msg.user,.am.u){background:var(--hl);color:var(--on-hl)}
+[data-ui=forge] .composer,[data-ui=forge] .ai-comp{border-radius:20px;border-width:1px}
+[data-ui=forge] .nf-ask{border-radius:24px;border-width:1.5px}
+[data-ui=forge] .nf-ask:focus-within{border-color:var(--royal);box-shadow:0 0 0 5px var(--royal-100)}
+[data-ui=forge] .nf-chip{border-radius:999px;border-width:1px;font-weight:500}
+[data-ui=forge] .nf-chip:hover{border-color:var(--royal-200)}
+[data-ui=forge] :is(.nf-send,.nf-plus,.q-go,.mu-go){background:var(--coral);color:var(--charcoal);box-shadow:0 10px 20px -12px var(--coral-glow)}
+[data-ui=forge] .nf-add{border-color:var(--royal-200);border-radius:20px}
+[data-ui=forge] :is(.nf-card,.deck){border-radius:20px;box-shadow:var(--card-shadow)}
+[data-ui=forge] .dk-due{background:var(--coral);color:var(--charcoal);border-radius:999px}
+[data-ui=forge] .ask-card{background-image:radial-gradient(circle at 100% 0,var(--royal-50),transparent 58%)}
+[data-ui=forge] .next{border-style:solid;border-radius:18px;background:var(--panel)}
+[data-ui=forge] .next:hover{border-color:var(--royal-200)}
+[data-ui=forge] .shp-tab{border-width:1px}
+[data-ui=forge] .shp-card.on{outline-color:var(--royal)}
+[data-ui=forge] .mu-vinyl::before{background:var(--coral)}
+[data-ui=forge] .mu-sw.on i{background:var(--hl)}
+[data-ui=forge] .board{border-radius:24px}
+[data-ui=forge] :is(.tools,.zoom,.tray){border-width:1px;border-radius:18px}
+[data-ui=forge] .tools .icb.on{background:var(--hl);color:var(--on-hl);box-shadow:0 8px 16px -8px var(--royal-deep)}
+[data-ui=forge] .pf-ava{background:linear-gradient(135deg,var(--coral),var(--honey));color:var(--charcoal);box-shadow:0 14px 28px -16px var(--coral-glow)}
+[data-ui=forge] .pf-lv{background:var(--hl);color:var(--on-hl)}
+[data-ui=forge] .pf-week .now i{background:var(--hl);border-color:transparent}
+[data-ui=forge] .ach{border-radius:18px}
+[data-ui=forge] .stamp{border-radius:999px;border-color:var(--royal);color:var(--accent);font-family:var(--data)}
+[data-ui=forge] .pcard{border:1px solid var(--line);box-shadow:var(--shadow)}
+[data-ui=forge] .ntf{border-radius:12px}[data-ui=forge] .ntf.new{background:var(--royal-50)}
+
+/* ---------- player ---------- */
+[data-ui=forge] .art{border-radius:50%;background:conic-gradient(from 200deg,var(--royal),var(--coral),var(--honey),var(--royal));color:var(--cream)}
+[data-ui=forge] .playb{width:46px;height:46px;border-radius:50%;background:var(--hl);color:var(--on-hl);box-shadow:0 10px 20px -10px var(--royal-deep);transition:transform .16s var(--out),box-shadow .2s var(--out)}
+[data-ui=forge] .playb:hover{transform:translateY(-1px)}[data-ui=forge] .playb:active{transform:scale(.94);box-shadow:none}
+[data-ui=forge] .tmr-t{font:700 23px var(--data);letter-spacing:-.01em;color:var(--text)}
+[data-ui=forge] .tmr.run .tmr-t{color:var(--accent)}
+[data-ui=forge] .tmr-bar{left:20px;right:20px;height:3px;background:var(--royal)}
+
+/* ---------- home ---------- */
+[data-ui=forge] .home-main{gap:16px}
+[data-ui=forge] .hero{min-height:220px;padding:30px 40px;border:0;border-radius:28px;color:var(--cream);isolation:isolate;
+  background:radial-gradient(ellipse 50% 70% at 8% 0%,rgba(187,212,253,.34),transparent 70%),linear-gradient(118deg,var(--royal) 0%,var(--royal-ink) 52%,var(--royal-deep) 100%);box-shadow:0 26px 50px -28px var(--royal-deep)}
+/* two orbit rings around Ember, and one ember gliding round the outer ring */
+[data-ui=forge] .hero::before{z-index:-1;inset:50% -40px auto auto;width:380px;height:380px;margin-top:-190px;border-radius:50%;background:none;-webkit-mask:none;mask:none;
+  border:1.5px solid rgba(187,212,253,.34);outline:1.5px solid rgba(187,212,253,.42);outline-offset:-66px}
+[data-ui=forge] .hero::after{content:'';position:absolute;z-index:-1;right:144px;top:calc(50% - 196px);width:12px;height:12px;border-radius:50%;background:var(--coral);
+  box-shadow:0 0 0 5px rgba(255,107,107,.26),0 0 22px 3px rgba(255,107,107,.75);transform-origin:6px 196px;animation:gl-orbit 30s linear infinite;pointer-events:none}
+[data-ui=forge] .hero h1{margin:12px 0 14px;font-size:clamp(32px,3.3vw,48px);line-height:1.05;letter-spacing:-.01em;color:var(--cream)}
+[data-ui=forge] .hero h1 .hl{padding:0 .02em .1em;border-radius:0;color:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.5C34 3 78 2.6 117 6.8' fill='none' stroke='%23FF6B6B' stroke-width='4.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 84%/100% .26em no-repeat}
+[data-ui=forge] .hero .chip{background:rgba(255,253,249,.15);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(255,253,249,.3)}
+[data-ui=forge] .hero .quote{color:rgba(255,253,249,.88);font-size:16px}
+[data-ui=forge] .hero .quote.mad{color:#FFD9D3}
+[data-ui=forge] .hero .btn.ghost{background:rgba(255,253,249,.08);color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(187,212,253,.6)}
+[data-ui=forge] .hero .btn.ghost:hover{background:rgba(255,253,249,.16);box-shadow:inset 0 0 0 1.5px var(--cream)}
+/* the primary action breathes, slowly */
+[data-ui=forge] .hero .btn.big{overflow:visible}
+[data-ui=forge] .hero .btn.big .ripple{display:none}
+[data-ui=forge] .hero .btn.big::after{content:'';position:absolute;inset:-3px;border-radius:20px;box-shadow:0 0 26px 5px var(--coral-glow);opacity:.2;pointer-events:none;animation:gl-breathe 3.8s ease-in-out infinite}
+[data-ui=forge] .hero :focus-visible{outline-color:var(--cream)}
+[data-ui=forge] .hero .ember-spot{z-index:1}
+[data-ui=forge] .stats{gap:16px}
+[data-ui=forge] .stat{display:grid;grid-template-columns:50px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px;align-content:start;min-height:112px;padding:16px;border-radius:22px;
+  background:var(--royal-50);border:1px solid var(--royal-100);color:var(--text);transition:transform .22s var(--out),box-shadow .22s var(--out)}
+[data-ui=forge] .stat>*{grid-column:2}
+[data-ui=forge] .stat>span:first-child{grid-column:1;grid-row:1/-1;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:var(--panel);font-size:25px!important;box-shadow:0 8px 16px -10px var(--royal)}
+[data-ui=forge] .stat:nth-child(1){background:var(--coral-50);border-color:var(--coral-100)}
+[data-ui=forge] .stat:nth-child(1)>span:first-child{box-shadow:0 8px 16px -10px var(--coral)}
+[data-ui=forge] .stat>.flame{animation:none}
+[data-ui=forge] .stat>.flame .emo{transform-origin:50% 85%;animation:gl-flick 3.2s ease-in-out infinite}
+[data-ui=forge] .stat:hover{transform:translateY(-2px);box-shadow:0 16px 30px -20px rgba(43,109,239,.55)}
+[data-ui=forge] .stat .big{margin-top:2px;font:800 34px/1.1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+[data-ui=forge] .stat .big small{font:500 14px var(--font);color:var(--muted)}
+[data-ui=forge] .stat small{font:500 12.5px var(--font);color:var(--muted);opacity:1}
+[data-ui=forge] .stat .bar{height:7px;margin-top:8px;border-radius:9px;background:var(--royal-100)}
+[data-ui=forge] .stat .bar i{border-radius:9px;background:linear-gradient(90deg,var(--royal),var(--royal-ink))}
+[data-ui=forge] .ev{border-radius:14px}
+[data-ui=forge] .ev time{font:700 13px var(--data)}
+[data-ui=forge] .ev:hover{background:var(--panel2);transform:translateX(2px)}
+[data-ui=forge] .quest{gap:14px;padding:8px 0}
+[data-ui=forge] .quest .e{font-size:25px;width:32px}
+[data-ui=forge] .pbar{font:700 12px var(--data);color:var(--muted)}
+[data-ui=forge] .pbar div{height:8px}
+[data-ui=forge] .wk i{width:34px;height:34px;border-radius:12px;background:var(--panel2);font-size:15px}
+[data-ui=forge] .wk .hit i{background:var(--coral-50);box-shadow:inset 0 0 0 1px var(--coral-100)}
+[data-ui=forge] .wk .ice i{background:var(--royal-50);box-shadow:inset 0 0 0 1px var(--royal-100)}
+[data-ui=forge] .wk .now i{box-shadow:0 0 0 2px var(--royal)}
+[data-ui=forge] .wk div{font-family:var(--data)}
+[data-ui=forge] .mini:not(#app){font-family:var(--data)}
+[data-ui=forge] .mini:not(#app) button{border-radius:11px}
+[data-ui=forge] .mini:not(#app) button:hover{transform:scale(1.08)}
+[data-ui=forge] .mini:not(#app) .today{background:var(--hl);color:var(--on-hl);box-shadow:0 6px 12px -6px var(--royal-deep)}
+[data-ui=forge] .mini:not(#app) .lit{color:var(--accent)}[data-ui=forge] .mini:not(#app) .today.lit{color:var(--on-hl)}
+[data-ui=forge] .mini:not(#app) .has::after{background:var(--coral)}
+[data-ui=forge] .now-t{font:700 40px/1.05 var(--data);letter-spacing:-.03em}
+[data-ui=forge] .now-wx{border-radius:999px;background:var(--royal-50);color:var(--accent);font-family:var(--round)}
+[data-ui=forge] .act{align-items:center}
+[data-ui=forge] .act .emo{font-size:15px}
+
+/* ---------- icons: the drawn Glide set replaces the emoji ---------- */
+[data-ui=forge] .emo{width:1.2em;height:1.2em;vertical-align:-.26em;background:center/contain no-repeat}
+[data-ui=forge] .emo[class*=e-]>span{display:none}
+[data-ui=forge] .e-flame{background-image:url(../assets/icons/glide/flame.svg)}[data-ui=forge] .e-ice{background-image:url(../assets/icons/glide/ice.svg)}
+[data-ui=forge] .e-coin{background-image:url(../assets/icons/glide/coin.svg)}[data-ui=forge] .e-timer{background-image:url(../assets/icons/glide/timer.svg)}
+[data-ui=forge] .e-star{background-image:url(../assets/icons/glide/star.svg)}[data-ui=forge] .e-week{background-image:url(../assets/icons/glide/week.svg)}
+[data-ui=forge] .e-done{background-image:url(../assets/icons/glide/done.svg)}[data-ui=forge] .e-lesson{background-image:url(../assets/icons/glide/lesson.svg)}
+[data-ui=forge] .e-quiz{background-image:url(../assets/icons/glide/quiz.svg)}[data-ui=forge] .e-cards{background-image:url(../assets/icons/glide/cards.svg)}
+[data-ui=forge] .e-target{background-image:url(../assets/icons/glide/target.svg)}[data-ui=forge] .e-key{background-image:url(../assets/icons/glide/key.svg)}
+[data-ui=forge] .e-note{background-image:url(../assets/icons/glide/note.svg)}[data-ui=forge] .e-archive{background-image:url(../assets/icons/glide/archive.svg)}
+[data-ui=forge] .e-trophy{background-image:url(../assets/icons/glide/trophy.svg)}[data-ui=forge] .e-grad{background-image:url(../assets/icons/glide/grad.svg)}
+[data-ui=forge] .e-sprout{background-image:url(../assets/icons/glide/sprout.svg)}[data-ui=forge] .e-perfect{background-image:url(../assets/icons/glide/perfect.svg)}
+[data-ui=forge] .e-book{background-image:url(../assets/icons/glide/book.svg)}[data-ui=forge] .e-pencil{background-image:url(../assets/icons/glide/pencil.svg)}
+[data-ui=forge] .e-bell{background-image:url(../assets/icons/glide/bell.svg)}[data-ui=forge] .e-chart{background-image:url(../assets/icons/glide/chart.svg)}
+[data-ui=forge] .e-crown{background-image:url(../assets/icons/glide/crown.svg)}[data-ui=forge] .e-medal{background-image:url(../assets/icons/glide/medal.svg)}
+[data-ui=forge] .e-party{background-image:url(../assets/icons/glide/party.svg)}
+[data-ui=forge] .flame{animation:gl-flick 3.2s ease-in-out infinite;transform-origin:50% 85%}
+
+/* ---------- overlays: scale from .96 and fade, ease-out, never from zero ---------- */
+[data-ui=forge] .scrim{background:rgba(39,39,42,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+[data-ui=forge] .modal{border-radius:26px;border:1px solid var(--line);box-shadow:var(--shadow);animation:gl-pop .28s var(--out) both}
+[data-ui=forge] .modal .x{border-radius:50%}
+[data-ui=forge] :is(.pop,.wl-pop,.gtip,.ai-mention){border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);animation:gl-pop .2s var(--out) both}
+[data-ui=forge] .toast{border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);animation:gl-toast .32s var(--out) both}
+[data-ui=forge] .toast.bad{border-color:var(--bad);box-shadow:var(--shadow),inset 4px 0 0 var(--bad)}
+[data-ui=forge] .toast button{color:var(--accent)}
+[data-ui=forge] .cele div{border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 70px -24px rgba(64,48,28,.5),0 0 0 8px rgba(255,107,107,.12)}
+[data-ui=forge] .cele .e{animation:gl-flick 1.8s ease-in-out infinite}
+[data-ui=forge] .pal-l button.on{background:var(--royal-50);box-shadow:inset 4px 0 0 var(--royal)}
+[data-ui=forge] .fexit{border-radius:999px;border-width:1px}
+[data-ui=forge] .edge-tab{border-color:var(--line);box-shadow:0 6px 16px -8px rgba(64,48,28,.45)}
+[data-ui=forge] .edge-tab:is(:hover,:focus-visible){border-color:var(--royal);color:var(--accent)}
+[data-ui=forge] .nsub{background:var(--bg)}
+[data-ui=forge] :is(.ns-top,.ns-side,.ns-ai){border-color:var(--line)}
+[data-ui=forge] .ti.on{background:var(--royal-50)}
+
+/* ---------- page entrance: everything rises 10px and fades, siblings 30ms apart (the glide sheets stay put) ---------- */
+[data-ui=forge] #page.enter>*{animation:gl-rise .42s var(--out) backwards}
+[data-ui=forge] #page.enter>:nth-child(2){animation-delay:.03s}[data-ui=forge] #page.enter>:nth-child(3){animation-delay:.06s}[data-ui=forge] #page.enter>:nth-child(n+4){animation-delay:.09s}
+[data-ui=forge] #page.enter>:is(.home,.todo,.cal){animation:none}
+[data-ui=forge] #page.enter :is(.home-main,.todo-main)>*,[data-ui=forge] #page.enter .cal>.cal-g{animation:gl-rise .42s var(--out) backwards}
+[data-ui=forge] #page.enter :is(.home-main,.todo-main)>:nth-child(2){animation-delay:.03s}[data-ui=forge] #page.enter :is(.home-main,.todo-main)>:nth-child(3){animation-delay:.06s}
+[data-ui=forge] #page.enter :is(.home-main,.todo-main)>:nth-child(4){animation-delay:.09s}[data-ui=forge] #page.enter :is(.home-main,.todo-main)>:nth-child(n+5){animation-delay:.12s}
+[data-ui=forge] #page.enter .stats>.stat{animation:gl-in .5s var(--out) backwards}
+[data-ui=forge] #page.enter .stats>.stat:nth-child(1){animation-delay:.05s}[data-ui=forge] #page.enter .stats>.stat:nth-child(2){animation-delay:.08s}
+[data-ui=forge] #page.enter .stats>.stat:nth-child(3){animation-delay:.11s}[data-ui=forge] #page.enter .stats>.stat:nth-child(4){animation-delay:.14s}
+
+@keyframes gl-rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes gl-in{from{opacity:0;transform:translateY(8px) scale(.97)}}
+@keyframes gl-pop{from{opacity:0;transform:scale(.96) translateY(4px)}}
+@keyframes gl-toast{from{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes gl-breathe{0%,100%{opacity:.16}50%{opacity:.5}}
+@keyframes gl-orbit{to{transform:rotate(360deg)}}
+@keyframes gl-flick{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.04,1.07)}}
+@keyframes gl-drift{to{transform:translate3d(-7vmax,6vmax,0) rotate(16deg)}}
+@keyframes gl-drift2{to{transform:translate3d(8vmax,-5vmax,0) rotate(-12deg)}}
+@media (prefers-reduced-motion:reduce){[data-ui=forge] body::before,[data-ui=forge] body::after,[data-ui=forge] .hero::after,[data-ui=forge] .hero .btn.big::after,[data-ui=forge] :is(.flame,.stat .emo,.cele .e){animation:none!important}}
+
+/* ---------- colours: Default is cream above; Ink is dark slate, Paper is crisp and cool, Rose turns the blue to raspberry ---------- */
+:root[data-ui=forge][data-theme=dark]{color-scheme:dark;
+  --bg:#141519;--panel:#1C1D23;--panel2:#25272E;--line:#32343C;--text:#F4F1EA;--muted:#A6A6B0;
+  --accent:#7AA7FF;--shade:rgba(0,0,0,.4);--good:#4ADE80;--bad:#F04438;--fire:#FF6B6B;--info:#7AA7FF;--violet:#A99BFF;--violet-50:#262342;--honey-ink:#FFC566;--honey-50:#2E2615;
+  --royal-200:#3B5590;--royal-100:#26355C;--royal-50:#1B2540;--coral-ink:#FF8A80;--coral-100:#4A2629;--coral-50:#2B1C1E;
+  --shadow:0 28px 64px -26px rgba(0,0,0,.75),0 2px 8px rgba(0,0,0,.3);--card-shadow:inset 0 1px 0 rgba(255,255,255,.03),0 18px 40px -28px rgba(0,0,0,.8);
+  --sheet-shadow:-28px 0 64px -26px rgba(0,0,0,.8),0 30px 60px -34px rgba(0,0,0,.7);--coral-glow:rgba(255,107,107,.45);
+  --rail-bg:linear-gradient(180deg,#1E2740 0%,#18203A 60%,#141A2E 100%);--rail-solid:#1A2238;--rail-row:rgba(255,253,249,.08);--rail-chip:#2B6DEF;--rail-chip-fg:#FFFDF9;
+  --sheet:#1C1D23;--grip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='44'%3E%3Crect width='4' height='44' rx='2' fill='%233B5590'/%3E%3C/svg%3E");
+  --amb1:rgba(59,130,246,.14);--amb2:rgba(255,107,107,.08);--tb-bg:#101115;--tb-line:#24262D}
+:root[data-ui=forge][data-theme=dark] :is(.stat,.wk i){color:var(--text)}
+:root[data-ui=forge][data-theme=dark] .tick.on::after{border-color:#fff}
+:root[data-ui=forge][data-theme=light]{--bg:#F3F5F9;--panel:#FFFFFF;--panel2:#EDF0F5;--line:#DEE3EB;--text:#1F2430;--muted:#59606E;
+  --card-shadow:0 1px 2px rgba(30,40,60,.05),0 16px 34px -26px rgba(30,40,60,.3);--shadow:0 26px 60px -26px rgba(30,40,60,.32),0 2px 8px rgba(30,40,60,.06);
+  --sheet:#FFFFFF;--amb1:rgba(59,130,246,.12);--amb2:rgba(255,107,107,.08);--tb-bg:#E8ECF2;--tb-line:#DAE0E8}
+:root[data-ui=forge][data-theme=rose]{--bg:#FBEFF2;--panel:#FFF9FA;--panel2:#F8E5EB;--line:#EFD0DA;--text:#3D1F2A;--muted:#7F5363;
+  --royal:#E0457A;--royal-ink:#C2306A;--royal-deep:#9E1F52;--royal-200:#F4B6CB;--royal-100:#F9D7E3;--royal-50:#FDECF2;
+  --coral:#FF9068;--coral-ink:#A8431F;--coral-100:#FFDCCD;--coral-50:#FFF0E8;--coral-glow:rgba(255,144,104,.55);
+  --accent:#B8285C;--hl:#C2306A;--on-hl:#FFF9FA;--info:#B8285C;--shade:rgba(194,48,106,.28);
+  --rail-bg:linear-gradient(180deg,#C2306A 0%,#B22A61 60%,#9E1F52 100%);--rail-solid:#B22A61;--rail-chip-fg:#B8285C;
+  --card-shadow:0 1px 2px rgba(90,30,50,.05),0 16px 34px -26px rgba(120,40,70,.3);--shadow:0 26px 60px -26px rgba(120,40,70,.32),0 2px 8px rgba(90,30,50,.06);
+  --sheet:#FFF9FA;--grip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='44'%3E%3Crect width='4' height='44' rx='2' fill='%23F4B6CB'/%3E%3C/svg%3E");
+  --amb1:rgba(224,69,122,.14);--amb2:rgba(255,144,104,.12);--tb-bg:#F6DFE6;--tb-line:#EFD0DA}
+:root[data-ui=forge][data-theme=rose] .hero{background:radial-gradient(ellipse 50% 70% at 8% 0%,rgba(255,214,228,.34),transparent 70%),linear-gradient(118deg,var(--royal) 0%,var(--royal-ink) 52%,var(--royal-deep) 100%)}

@@ -1,0 +1,152 @@
+/* Ember Forge (shop theme): smoked-glass panels floating over a near-black maroon lit by a deep orange glow. Molten
+   gradient badges and buttons, condensed stamped labels, a breadcrumb in the slim top bar, a "Need a breather?" card at
+   the foot of the sidebar. Motion: sparks rise behind the glass (js/themefx.js), the hero and sidebar rims glow like
+   heated metal, and cards ignite briefly when a page opens. Loaded on demand by js/themes.js. */
+@property --heat{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root[data-ui=forge]{--ui:forge;color-scheme:dark;
+  --bg:#140807;--panel:#211009;--panel2:#2e170f;--line:#4a2418;--text:#fbe9dc;--muted:#c79e8b;
+  --accent:#ff8a3d;--hl:#ff7f32;--on-hl:#2a0c04;--shade:#5a1d08;--good:#9be07c;--bad:#ff6a55;--fire:#ffb347;--info:#ffcf8a;
+  --p1:#ffcf8a;--p2:#ffb07a;--p3:#ffd9c2;--p4:#ff9c7a;--ink:#2a0c04;
+  --glass:color-mix(in srgb,var(--panel) 72%,transparent);--rim:rgba(255,150,90,.16);--rim2:rgba(255,170,110,.34);
+  --molten:linear-gradient(160deg,#ffb054,#ff6a1f 55%,#e8410f);--glow:0 8px 24px rgba(255,100,30,.35);
+  --heat1:rgba(255,100,30,.38);--heat2:rgba(170,30,20,.3);--well:rgba(0,0,0,.28);
+  --r:18px;--rb:10px;--shadow:0 26px 60px rgba(0,0,0,.6);
+  --display:'Barlow Condensed','Bahnschrift SemiCondensed','Arial Narrow',sans-serif;--font:'Barlow','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;
+  --fx:#ff8a3d #ffcf8a #ff5a2a #ffe2b8;--fxa:1;--tb-bg:#0f0605;--tb-line:#2f140d}
+[data-ui=forge] body{background:radial-gradient(ellipse 70% 55% at 72% 108%,var(--heat1),transparent 70%),radial-gradient(ellipse 55% 45% at 6% -8%,var(--heat2),transparent 70%),var(--bg)}
+[data-ui=forge] h1,[data-ui=forge] h2,[data-ui=forge] .serif{font-family:var(--display);font-weight:700;letter-spacing:.01em}
+[data-ui=forge] h1{font-size:clamp(30px,3vw,42px);line-height:1.05}[data-ui=forge] h2{font-size:21px}
+
+/* ---------- shell: floating glass panels with gaps between them ---------- */
+[data-ui=forge] #app{padding:14px;gap:14px}
+[data-ui=forge] #app:not(.focused):not(.notesfull){grid-template-rows:52px minmax(0,1fr) auto}
+[data-ui=forge] #app.notesfull{padding:0}
+[data-ui=forge] #side{position:relative;padding:16px 10px;border:1px solid var(--rim);border-radius:20px;background:var(--glass);box-shadow:var(--shadow)}
+[data-ui=forge] .logo{font:700 24px var(--display);letter-spacing:.02em}
+[data-ui=forge] .nav-h{font-size:0;padding:0;height:1px;margin:8px 12px;background:var(--rim)} /* groups become hairlines; the reference has none */
+[data-ui=forge] #side nav>.nav-h:first-child{display:none}
+[data-ui=forge] .nav{padding:4px 8px;gap:10px;border-radius:12px;color:var(--muted);font-weight:500}
+[data-ui=forge] .nav .ic{box-sizing:content-box;padding:5px;border-radius:9px;background:color-mix(in srgb,var(--text) 6%,transparent);transition:background .2s,box-shadow .2s}
+[data-ui=forge] .nav:hover{background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--text)}
+[data-ui=forge] .nav.on{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 20%,transparent),transparent);color:var(--text);font-weight:600}
+[data-ui=forge] .nav.on::before{display:none}
+[data-ui=forge] .nav.on .ic{background:var(--molten);color:var(--on-hl);box-shadow:var(--glow)}
+[data-ui=forge] #app .nav.on:hover{transform:none} /* a transform would trap the breadcrumb below inside the button */
+/* the breadcrumb: the active nav item prints its own name into the top bar */
+[data-ui=forge] .nav.on::after{content:'Tempo  /  ' attr(title);position:fixed;left:276px;top:calc(var(--tbh) + 40px);transform:translateY(-50%);white-space:pre;font:600 14px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+[data-ui=forge] #app.mini .nav.on::after{display:none} /* no room beside the icon rail */
+[data-ui=forge] #app.mini #top{padding-left:12px}
+[data-ui=forge] #app.mini .nav{padding:4px 0}
+[data-ui=forge] .nav .cnt{background:var(--molten);color:var(--on-hl);border-radius:6px}
+[data-ui=forge] .side-promo{position:relative;display:grid;gap:4px;margin:auto 0 10px;padding:48px 14px 14px;border-radius:16px;text-align:left;color:#fbe9dc;font-size:13px;border:1px solid var(--rim2);overflow:hidden;
+  background:radial-gradient(circle at 50% 125%,rgba(255,110,30,.6),transparent 62%),radial-gradient(1.2px 1.2px at 20% 30%,#ffcf8a 50%,transparent),radial-gradient(1.6px 1.6px at 72% 22%,#ffb347 50%,transparent),radial-gradient(1px 1px at 42% 58%,#ff8a3d 50%,transparent),radial-gradient(1.2px 1.2px at 86% 52%,#ffe2b8 50%,transparent),radial-gradient(1px 1px at 12% 70%,#ffb347 50%,transparent),#120604;transition:transform .25s var(--spring),border-color .2s}
+[data-ui=forge] .side-promo b{font:700 17px var(--display);letter-spacing:.02em}
+[data-ui=forge] .side-promo span{opacity:.82;line-height:1.35}
+[data-ui=forge] .side-promo::before{content:'?';position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fbe9dc;color:#2a0c04;font:700 14px var(--display)}
+[data-ui=forge] .side-promo::after{content:'Open break room';justify-self:start;margin-top:8px;padding:6px 12px;border-radius:8px;background:var(--molten);color:#2a0c04;font:700 12px var(--display);letter-spacing:.08em;text-transform:uppercase;box-shadow:var(--glow)}
+[data-ui=forge] .side-promo:hover{transform:translateY(-2px);border-color:#ffb054}
+[data-ui=forge] .me{margin-top:0;border-color:var(--rim);border-radius:14px}
+[data-ui=forge] #app.mini .side-promo{display:none}[data-ui=forge] #app.mini .me{margin-top:auto}
+[data-ui=forge] .ava{border-radius:10px;background:var(--molten);color:var(--on-hl)}
+[data-ui=forge] #top{padding:0 6px 0 190px}
+[data-ui=forge] .search{width:min(280px,24vw);padding:7px 12px;font-size:13px;border-radius:999px;border:1px solid var(--rim);background:var(--glass)}
+[data-ui=forge] .search:hover{border-color:var(--rim2);transform:none}
+[data-ui=forge] kbd{border-color:var(--rim2);font-family:var(--display);letter-spacing:.06em}
+[data-ui=forge] .tagc{border:1px solid var(--rim);background:var(--glass);border-radius:10px;font:600 14px var(--display);letter-spacing:.04em;white-space:nowrap}
+[data-ui=forge] .tagc:hover{border-color:var(--rim2);transform:translateY(-1px)}
+[data-ui=forge] .badge{background:var(--molten);color:var(--on-hl)}
+[data-ui=forge] #page{padding:2px 4px 18px}
+[data-ui=forge] #page.flush{padding:0 0 4px}
+[data-ui=forge] #player{margin:0;border:1px solid var(--rim);border-radius:18px;background:var(--glass)}
+[data-ui=forge] .playb{background:var(--molten);box-shadow:var(--glow);border-radius:12px}
+[data-ui=forge] .playb:hover{transform:translateY(-1px)}[data-ui=forge] .playb:active{transform:scale(.94);box-shadow:none}
+[data-ui=forge] .tmr-t{font:700 27px var(--display);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+[data-ui=forge] .tmr-bar{background:var(--molten);box-shadow:0 0 10px #ff6a1f}
+
+/* heated rims: a slow conic sweep along the border of the two big panels */
+[data-ui=forge] :is(#side,.hero)::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from var(--heat),transparent 0 62%,rgba(255,150,60,.85) 78%,rgba(255,220,160,.9) 82%,transparent 94%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:heat 11s linear infinite}
+
+/* ---------- pieces ---------- */
+[data-ui=forge] .card{background:linear-gradient(180deg,color-mix(in srgb,var(--text) 3%,transparent),transparent 40%),var(--glass);border:1px solid var(--rim);box-shadow:0 18px 44px rgba(0,0,0,.3),inset 0 1px 0 color-mix(in srgb,var(--text) 6%,transparent)}
+[data-ui=forge] #page.enter .card{animation:rise .4s var(--out) backwards,ignite 1.2s var(--out) backwards}
+[data-ui=forge] #page.enter :is(.card,.stat):nth-child(2){animation-delay:.08s}[data-ui=forge] #page.enter :is(.card,.stat):nth-child(3){animation-delay:.16s}[data-ui=forge] #page.enter :is(.card,.stat):nth-child(n+4){animation-delay:.24s}
+[data-ui=forge] .btn{background:var(--molten);color:var(--on-hl);border-radius:var(--rb);font-weight:700;box-shadow:var(--glow),inset 0 1px 0 rgba(255,230,200,.5)}
+[data-ui=forge] .btn:hover{transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 12px 30px rgba(255,100,30,.45),inset 0 1px 0 rgba(255,230,200,.5)}
+[data-ui=forge] .btn:active{transform:translateY(1px) scale(.98);box-shadow:inset 0 2px 6px rgba(0,0,0,.25)}
+[data-ui=forge] .btn.ghost,[data-ui=forge] .btn.sm.ghost{background:color-mix(in srgb,var(--text) 4%,transparent);color:var(--text);box-shadow:inset 0 0 0 1px var(--rim2)}
+[data-ui=forge] .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--accent),0 0 18px rgba(255,100,30,.2)}
+[data-ui=forge] .btn.good{background:var(--good);color:#0d2405}[data-ui=forge] .btn.danger{background:var(--bad);color:#2b0606}
+[data-ui=forge] .ripple{background:rgba(255,240,220,.35)}
+[data-ui=forge] .chip{border:1px solid var(--rim2);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:6px;font:600 12.5px var(--display);letter-spacing:.08em}
+[data-ui=forge] label.f{font:600 13px var(--display);letter-spacing:.1em}
+[data-ui=forge] .inp{background:var(--well);border:1px solid var(--rim2);border-radius:10px}
+[data-ui=forge] .seg{background:var(--well);border:1px solid var(--rim)}
+[data-ui=forge] .seg button.on{background:var(--molten);color:var(--on-hl)}
+[data-ui=forge] .tgl[aria-checked=true]{background:var(--molten)}
+[data-ui=forge] :where(.tile,.pick button,.qo,.lvb,.day,.task,.nf-card,.deck,.nf-ask,.co-side,.ck,.lk-slot,.ach,.composer,.ns-file){background:var(--glass);border-width:1px;border-color:var(--rim)}
+[data-ui=forge] :is(.tile,.qo,.pick button,.lvb,.ach,.next,.pnode,.nf-add):hover{box-shadow:0 0 0 1px var(--rim2),0 12px 30px rgba(255,90,20,.18)}
+[data-ui=forge] :is(.tile,.pick button,.qo).on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel));color:var(--text);box-shadow:0 0 0 1px var(--accent),0 0 26px rgba(255,100,30,.25)}
+[data-ui=forge] .tile.on .key{color:var(--accent);border-color:var(--accent)}
+[data-ui=forge] .day.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 18px rgba(255,100,30,.25)}
+[data-ui=forge] .day.today>b>span,[data-ui=forge] .mini:not(#app) .today,[data-ui=forge] .wk .hit i{background:var(--molten);color:var(--on-hl)}
+[data-ui=forge] .pnode{background:var(--glass);border:1px solid var(--rim2);box-shadow:none}
+[data-ui=forge] .pnode.done{background:var(--molten);color:var(--on-hl);border-color:transparent;box-shadow:var(--glow)}
+[data-ui=forge] .pnode.cur{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent),0 0 24px rgba(255,100,30,.35)}
+[data-ui=forge] .unit{background:var(--molten);color:var(--on-hl);box-shadow:0 18px 40px rgba(255,90,20,.3)}
+[data-ui=forge] .unit .btn{background:var(--on-hl);color:#ffb054;box-shadow:none}
+[data-ui=forge] .fc-face,[data-ui=forge] .pcard,[data-ui=forge] .cele div{border:1px solid var(--rim2);box-shadow:var(--shadow),0 0 40px rgba(255,90,20,.12)}
+[data-ui=forge] .fc-back,[data-ui=forge] .msg.user,[data-ui=forge] .am.u,[data-ui=forge] .co-pill.on,[data-ui=forge] .tools .icb.on,[data-ui=forge] .sc.sel{background:var(--molten);color:var(--on-hl);border-color:transparent;box-shadow:var(--glow)}
+[data-ui=forge] .co-pill.on .co-ring{background:radial-gradient(closest-side,#ff8a3d 74%,transparent 76%),conic-gradient(var(--on-hl) calc(var(--p)*1%),rgba(42,12,4,.25) 0)}
+[data-ui=forge] :is(.nf-plus,.q-go,.mu-go,.nf-send,.pf-ava){background:var(--molten);color:var(--on-hl);box-shadow:var(--glow)}
+[data-ui=forge] .board,[data-ui=forge] .tools,[data-ui=forge] .zoom,[data-ui=forge] .tray{border:1px solid var(--rim)}
+
+/* ---------- home ---------- */
+[data-ui=forge] .hero{border:1px solid var(--rim);border-radius:20px;background:var(--glass)}
+[data-ui=forge] .hero::before{inset:50% 7% auto auto;width:210px;height:210px;margin-top:-105px;border-radius:50%;-webkit-mask:none;mask:none;
+  background:radial-gradient(circle at 34% 30%,#ff8a4a,#b3200c 52%,#4a0905 82%);box-shadow:0 0 90px rgba(255,80,20,.42)}
+[data-ui=forge] .hero h1 .hl{background:none;color:inherit;padding:0}
+[data-ui=forge] .stats{gap:14px}
+[data-ui=forge] .stat{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:12px;background:var(--glass);color:var(--text);border:1px solid var(--rim);border-radius:16px}
+[data-ui=forge] .stat>*{grid-column:1}
+[data-ui=forge] .stat>span:first-child{grid-column:2;grid-row:1/span 3;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:18px!important;background:var(--molten);box-shadow:var(--glow),inset 0 1px 0 rgba(255,230,200,.5)}
+[data-ui=forge] .stat>.flame{animation:none}
+[data-ui=forge] .stat:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(255,90,20,.2);border-color:var(--rim2)}
+[data-ui=forge] #page.enter .stat{animation:ignite 1.2s var(--out) backwards}
+[data-ui=forge] .stat .big{margin-top:0;font:700 34px/1.05 var(--display)}
+[data-ui=forge] .stat .bar{background:color-mix(in srgb,var(--text) 10%,transparent)}[data-ui=forge] .stat .bar i{background:var(--molten)}
+[data-ui=forge] .bars .b i,[data-ui=forge] .boxes i{background:linear-gradient(180deg,#ffcf8a,#ff6a1f)}
+[data-ui=forge] .bars .b.today i{box-shadow:0 0 16px rgba(255,110,30,.55)}[data-ui=forge] .bars .b.zero i{background:var(--line)}
+[data-ui=forge] .pbar b,[data-ui=forge] .lbar b,[data-ui=forge] .ruler b,[data-ui=forge] .pf-xp .bar i{background:var(--molten)}
+[data-ui=forge] .chart .ln{stroke:#ffcf8a}
+
+/* ---------- overlays ---------- */
+[data-ui=forge] .scrim{background:rgba(12,4,2,.62);backdrop-filter:blur(6px)}
+[data-ui=forge] :is(.modal,.pop,.toast,.wl-pop,.gtip){background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--rim2)}
+[data-ui=forge] .toast.bad{border-color:var(--bad)}
+[data-ui=forge] .pal-l button.on{box-shadow:inset 3px 0 0 var(--accent)}
+[data-ui=forge] .nsub{background:var(--bg)} /* the writing page stays calm: no sparks behind the paper */
+[data-ui=forge] :is(.ns-top,.ns-side,.ns-ai){border-color:var(--rim)}
+[data-ui=forge] :focus-visible{outline:2px solid var(--fire);outline-offset:2px}
+
+@keyframes heat{to{--heat:360deg}}
+@keyframes ignite{0%{border-color:rgba(255,190,120,.95);box-shadow:0 0 0 1px rgba(255,150,60,.7),0 0 46px rgba(255,100,30,.5),inset 0 0 36px rgba(255,120,40,.28)}}
+@media (max-width:1024px){[data-ui=forge] .nav.on::after{left:116px}[data-ui=forge] .nav{padding:4px 0}[data-ui=forge] .side-promo{display:none}[data-ui=forge] .me{margin-top:auto}}
+@media (max-height:900px){[data-ui=forge] .side-promo{display:none}[data-ui=forge] .me{margin-top:auto}} /* short windows keep the nav unscrolled */
+
+/* ---------- colours: Default is the ember above; Ink cools it to steel, Paper and Rose are light ---------- */
+:root[data-ui=forge][data-theme=dark]{--bg:#0c0e11;--panel:#161a1f;--panel2:#1f242b;--line:#2f353e;--text:#eef1f5;--muted:#9ea7b4;--rim:rgba(170,195,230,.14);--rim2:rgba(255,160,90,.34);
+  --heat1:rgba(255,100,30,.26);--heat2:rgba(60,90,140,.28);--tb-bg:#0a0c0f;--tb-line:#1f242b}
+:root[data-ui=forge][data-theme=light]{color-scheme:light;--bg:#f5ebe0;--panel:#fffaf4;--panel2:#f4e5d5;--line:#e3cbb4;--text:#2a140b;--muted:#7a5645;
+  --accent:#b8430f;--shade:#e3cbb4;--good:#2e7d32;--bad:#c62828;--fire:#b8541a;--info:#9a4a0c;--rim:rgba(184,67,15,.18);--rim2:rgba(184,67,15,.36);
+  --glass:color-mix(in srgb,var(--panel) 82%,transparent);--glow:0 8px 22px rgba(232,65,15,.25);--heat1:rgba(255,140,60,.3);--heat2:rgba(255,190,120,.35);--well:rgba(255,255,255,.6);
+  --shadow:0 20px 44px rgba(120,60,20,.16);--fx:#ff8a3d #ffb347 #ff5a2a #e8410f;--fxa:.8;--tb-bg:#efdcc8;--tb-line:#e3cbb4}
+:root[data-ui=forge][data-theme=rose]{color-scheme:light;--bg:#fce6ee;--panel:#fff6f8;--panel2:#fbdde6;--line:#efc2d0;--text:#4a1a2b;--muted:#8a5266;
+  --accent:#c2245d;--hl:#ff7fa6;--on-hl:#3a0f1f;--shade:#efc2d0;--good:#1b7a48;--bad:#c62828;--fire:#c2245d;--info:#a3307a;--ink:#3a0f1f;--rim:rgba(194,36,93,.16);--rim2:rgba(194,36,93,.34);
+  --glass:color-mix(in srgb,var(--panel) 82%,transparent);--molten:linear-gradient(160deg,#ffb0c8,#ff6f9a 55%,#e0457a);--glow:0 8px 22px rgba(224,69,122,.28);
+  --heat1:rgba(255,120,160,.3);--heat2:rgba(255,180,140,.32);--well:rgba(255,255,255,.6);--shadow:0 20px 44px rgba(160,50,90,.16);--fx:#ff7fa6 #ffc0d4 #e0457a #ffd6a8;--fxa:.8;--tb-bg:#f7d3df;--tb-line:#efc2d0}
+:root[data-ui=forge]:is([data-theme=light],[data-theme=rose]) .hero::before{opacity:.75}
+/* Default is dark here, so note covers and deck cards take app.css's dark treatment too */
+[data-ui=forge][data-theme=default] .cov.def .c0{fill:hsl(var(--h) 32% 24%)}[data-ui=forge][data-theme=default] .cov.def .c1{stroke:hsl(var(--h) 60% 75% / .3)}[data-ui=forge][data-theme=default] .cov.def .ci{fill:hsl(var(--h) 60% 80% / .2)}
+[data-ui=forge][data-theme=default] .dk-stack i{background:hsl(var(--h) 32% 28%);border-color:hsl(var(--h) 50% 62%);color:hsl(var(--h) 60% 86%)}

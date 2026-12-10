@@ -1,0 +1,1 @@
+{ "private": true, "type": "module", "description": "Lets Node load brain.js and rulebook.js as ES modules for tests/ai.test.mjs. Not deployed." }

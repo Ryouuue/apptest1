@@ -1,0 +1,141 @@
+/* Twilight Summit (shop theme): a dusky plum evening. Navigation leaves the sidebar for a bar along the top (logo left,
+   icon pills in a row, profile right; only the active page shows its name), the player floats as a lit pill at the
+   bottom. Glass panels with thin glowing lilac outlines, lilac pill buttons, a serif voice. Motion: a soft moon morphs
+   and drifts after the pointer behind everything (js/themefx.js); lit outlines breathe. Loaded on demand by js/themes.js. */
+:root[data-ui=summit]{--ui:summit;color-scheme:dark;font-synthesis-weight:none;
+  --bg:#22112c;--panel:#2e1a3a;--panel2:#3a2349;--line:#583a6d;--text:#f7efff;--muted:#c6acd8;
+  --accent:#e2c2ff;--hl:#dcb6ff;--on-hl:#2a1236;--shade:#170a1f;--good:#93e8c4;--bad:#ff93ab;--fire:#ffb88f;--info:#b2c8ff;
+  --p1:#ead6ff;--p2:#d8ccff;--p3:#ffd8ee;--p4:#d0ebff;--ink:#2a1236;
+  --rim:rgba(230,200,255,.42);--rim2:rgba(240,215,255,.85);--halo:rgba(214,166,255,.3);--glass:color-mix(in srgb,var(--panel) 72%,transparent);
+  --sky:radial-gradient(ellipse 90% 60% at 50% -12%,#5a3274,transparent 70%),linear-gradient(180deg,#2b1638,#22112c 45%,#190b21);
+  --r:20px;--rb:999px;--shadow:0 24px 60px rgba(8,0,16,.55);
+  --display:'Instrument Serif','Iowan Old Style','Palatino Linotype',Georgia,serif;--font:'Figtree','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;
+  --fx:#fbefff #d9aeff #9d6be0;--fxa:.85;--tb-bg:#1b0d23;--tb-line:#3a2349}
+[data-ui=summit] body{background:var(--sky)}
+[data-ui=summit] h1,[data-ui=summit] h2,[data-ui=summit] .serif{font-family:var(--display);font-weight:400;letter-spacing:0}
+[data-ui=summit] h1{font-size:clamp(34px,3.4vw,48px);line-height:1.05}[data-ui=summit] h2{font-size:23px}
+[data-ui=summit] .ph h1{font-style:italic}
+
+/* ---------- layout: nav bar on top, search row, page, floating player ---------- */
+[data-ui=summit] #app:not(.focused):not(.notesfull){grid-template-columns:minmax(0,1fr);grid-template-rows:64px 56px minmax(0,1fr) auto}
+[data-ui=summit] #app #side{grid-row:auto;flex-direction:row;align-items:center;gap:14px;padding:0 clamp(14px,2.4vw,32px);border-right:0;border-bottom:1px solid var(--rim);background:color-mix(in srgb,var(--bg) 55%,transparent);overflow:visible}
+[data-ui=summit] #app .logo{flex:none;flex-direction:row;gap:8px;padding:0;font:400 28px var(--display)}
+[data-ui=summit] #app .logo .lbl{display:inline}
+[data-ui=summit] #app .logo .sidetog,[data-ui=summit] #app .side-promo{display:none}
+[data-ui=summit] #app #side nav{display:flex!important;flex:1;min-width:0;align-items:center;justify-content:safe center;gap:2px;padding:6px 4px;overflow:auto hidden;scrollbar-width:none} /* beats the inline display:contents */
+[data-ui=summit] #app .nav-h{display:block;flex:none;width:1px;height:20px;padding:0;margin:0 7px;font-size:0;background:var(--rim)}
+[data-ui=summit] #app .nav-h:first-child{display:none}
+[data-ui=summit] #app .nav{flex:none;width:auto;gap:8px;padding:8px 11px;justify-content:center;border-radius:999px;color:var(--muted);font-weight:500}
+[data-ui=summit] #app .nav:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--text);transform:none}
+[data-ui=summit] #app .nav .lbl{display:none}
+[data-ui=summit] #app .nav.on{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--text);font-weight:600;box-shadow:inset 0 0 0 1px var(--rim2),0 0 16px var(--halo);animation:halo 5s ease-in-out infinite}
+[data-ui=summit] #app .nav.on .lbl{display:inline;white-space:nowrap}
+[data-ui=summit] #app .nav.on::before{display:none}
+[data-ui=summit] #app .nav.on .ic{color:var(--accent)}
+[data-ui=summit] #app .nav .cnt{display:block;position:absolute;top:0;right:-3px;margin:0;padding:0 5px;border-radius:999px;font-size:9.5px;background:var(--hl);color:var(--on-hl)}
+[data-ui=summit] #app .me{flex:none;width:auto;margin:0;padding:4px 14px 4px 4px;justify-content:flex-start;border:1px solid var(--rim);border-radius:999px}
+[data-ui=summit] #app .me:hover{transform:none;border-color:var(--rim2)}
+[data-ui=summit] #app .me small,[data-ui=summit] #app .me br{display:none}
+[data-ui=summit] #app .me .grow{display:block;white-space:nowrap}
+[data-ui=summit] .ava{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--hl) 60%);color:var(--on-hl)}
+[data-ui=summit] #top{padding:0 clamp(16px,3vw,40px)}
+[data-ui=summit] .search{width:min(440px,38vw);border-radius:999px;border:1px solid var(--rim);background:var(--glass)}
+[data-ui=summit] .search:hover{border-color:var(--rim2);transform:none;box-shadow:0 0 16px var(--halo)}
+[data-ui=summit] kbd{border-color:var(--rim);border-radius:999px;font-family:var(--font)}
+[data-ui=summit] .tagc{border:1px solid var(--rim);border-radius:999px;background:var(--glass);font:600 13px var(--font);white-space:nowrap}
+[data-ui=summit] .tagc:hover{border-color:var(--rim2);transform:translateY(-1px)}
+[data-ui=summit] #top .icb{border-radius:50%}
+[data-ui=summit] #player{justify-self:center;width:min(900px,calc(100% - 32px));margin:0 0 14px;padding:7px 10px 7px 12px;border:1px solid var(--rim);border-radius:999px;background:var(--glass);box-shadow:0 0 26px var(--halo)}
+[data-ui=summit] .tmr-bar{left:34px;right:34px;background:var(--hl);box-shadow:0 0 10px var(--hl)}
+[data-ui=summit] .art{border-radius:50%}
+[data-ui=summit] .playb{border-radius:50%;box-shadow:0 0 18px var(--halo)}
+[data-ui=summit] .playb:hover{transform:scale(1.06)}[data-ui=summit] .playb:active{transform:scale(.92);box-shadow:none}
+
+/* ---------- pieces: glass, hairline lilac outlines with a soft glow, pill buttons ---------- */
+[data-ui=summit] .card{background:var(--glass);border:1px solid var(--rim);box-shadow:0 0 24px var(--halo),inset 0 0 24px color-mix(in srgb,var(--accent) 5%,transparent)}
+[data-ui=summit] .card>h2{font-size:24px}
+[data-ui=summit] .btn{border-radius:999px;font-weight:600;box-shadow:0 0 0 1px color-mix(in srgb,var(--hl) 60%,#fff),0 0 18px var(--halo)}
+[data-ui=summit] .btn:hover{transform:translateY(-1px);box-shadow:0 0 0 1px color-mix(in srgb,var(--hl) 40%,#fff),0 0 28px var(--halo)}
+[data-ui=summit] .btn:active{transform:scale(.97);box-shadow:0 0 0 1px var(--hl)}
+[data-ui=summit] .btn.sm{padding:6px 14px}
+[data-ui=summit] .btn.ghost,[data-ui=summit] .btn.sm.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--rim2)}
+[data-ui=summit] .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--rim2),0 0 18px var(--halo)}
+[data-ui=summit] .ripple{background:rgba(255,255,255,.35)}
+[data-ui=summit] :is(.chip,label.f,.pill,.due,.soon,.lvb small,.ladder li b,.nav-h,.stamp){font-family:var(--font);letter-spacing:0}
+[data-ui=summit] .chip{border:1px solid var(--rim);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:999px;font-size:12px;font-weight:600;text-transform:none}
+[data-ui=summit] label.f{text-transform:none;font-size:13px;font-weight:600}
+[data-ui=summit] .pill{border-radius:999px}
+[data-ui=summit] .inp{background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--rim);border-radius:14px}
+[data-ui=summit] .inp:focus{border-color:var(--rim2);box-shadow:0 0 0 4px var(--accent-soft),0 0 18px var(--halo)}
+[data-ui=summit] .seg{border-radius:999px;background:var(--glass);border:1px solid var(--rim)}[data-ui=summit] .seg button{border-radius:999px}
+[data-ui=summit] .seg button.on{background:var(--hl);color:var(--on-hl)}
+[data-ui=summit] .tgl{border-radius:999px}[data-ui=summit] .tgl::after{border-radius:50%}[data-ui=summit] .tgl[aria-checked=true]{background:var(--hl)}
+[data-ui=summit] :where(.tile,.pick button,.qo,.lvb,.day,.task,.nf-card,.deck,.nf-ask,.co-side,.ck,.lk-slot,.ach,.composer){background:var(--glass);border-width:1px;border-color:var(--rim)}
+[data-ui=summit] :is(.tile,.qo,.pick button,.lvb,.ach,.next,.pnode,.nf-add,.nf-card,.deck):hover{border-color:var(--rim2);box-shadow:0 0 22px var(--halo)}
+[data-ui=summit] :is(.tile,.pick button,.qo).on{border-color:var(--rim2);background:color-mix(in srgb,var(--accent) 16%,var(--panel));color:var(--text);box-shadow:0 0 0 1px var(--rim2),0 0 26px var(--halo)}
+[data-ui=summit] .tile.on .key{color:var(--accent);border-color:var(--rim2)}
+[data-ui=summit] .day.sel{border-color:var(--rim2);box-shadow:0 0 18px var(--halo)}
+[data-ui=summit] :is(.day.today>b>span,.mini:not(#app) .today,.wk .hit i){background:var(--hl);color:var(--on-hl);border-radius:999px}
+[data-ui=summit] .pnode{border-radius:50%;background:var(--glass);border:1px solid var(--rim);box-shadow:none}
+[data-ui=summit] .pnode.done{background:var(--hl);color:var(--on-hl);border-color:transparent;box-shadow:0 0 20px var(--halo)}
+[data-ui=summit] .pnode.cur{border-color:var(--rim2);box-shadow:0 0 0 5px var(--accent-soft),0 0 26px var(--halo)}
+[data-ui=summit] .path>svg path{stroke:var(--rim)}
+[data-ui=summit] .unit{background:linear-gradient(120deg,var(--hl),var(--p1));color:var(--on-hl);border-radius:26px;box-shadow:0 0 34px var(--halo)}
+[data-ui=summit] .unit .btn{background:var(--on-hl);color:var(--hl);box-shadow:none}
+[data-ui=summit] .fc-face,[data-ui=summit] .pcard,[data-ui=summit] .cele div{border:1px solid var(--rim2);border-radius:26px;box-shadow:0 0 40px var(--halo),var(--shadow)}
+[data-ui=summit] .fc-face{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.4vw,30px)}
+[data-ui=summit] :is(.fc-back,.msg.user,.am.u,.co-pill.on,.tools .icb.on,.sc.sel){background:var(--hl);color:var(--on-hl);border-color:transparent;box-shadow:0 0 18px var(--halo)}
+[data-ui=summit] :is(.nf-plus,.q-go,.mu-go,.nf-send,.pf-ava){box-shadow:0 0 20px var(--halo)}
+[data-ui=summit] .board,[data-ui=summit] .tools,[data-ui=summit] .zoom,[data-ui=summit] .tray{border:1px solid var(--rim)}
+[data-ui=summit] .co-side{border-radius:30px}
+
+/* ---------- home: a glowing moon behind Ember, outlined tiles with serif numerals ---------- */
+[data-ui=summit] .hero{border:1px solid var(--rim);border-radius:28px;background:var(--glass);box-shadow:0 0 30px var(--halo)}
+[data-ui=summit] .hero::before{-webkit-mask:none;mask:none;background:radial-gradient(circle at calc(100% - 110px) 50%,#fff8ff 0,var(--p1) 34px,var(--hl) 74px,color-mix(in srgb,var(--hl) 40%,transparent) 98px,color-mix(in srgb,var(--hl) 10%,transparent) 140px,transparent 200px)}
+[data-ui=summit] .hero::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--rim2),inset 0 0 44px var(--halo);opacity:0;pointer-events:none;animation:breathe2 6s ease-in-out infinite}
+[data-ui=summit] .hero h1 .hl{background:none;color:inherit;padding:0}
+[data-ui=summit] .stat{background:var(--glass);color:var(--text);border:1px solid var(--rim);border-radius:20px;box-shadow:0 0 20px var(--halo)}
+[data-ui=summit] .stat:hover{transform:translateY(-2px);border-color:var(--rim2);box-shadow:0 0 30px var(--halo)}
+[data-ui=summit] .stat .big{font:400 40px/1 var(--display)}
+[data-ui=summit] .stat .big small{font-family:var(--font)}
+[data-ui=summit] .stat .bar{background:color-mix(in srgb,var(--text) 12%,transparent)}[data-ui=summit] .stat .bar i{background:var(--hl);box-shadow:0 0 8px var(--hl)}
+[data-ui=summit] .bars .b i,[data-ui=summit] .boxes i{background:linear-gradient(180deg,var(--p1),var(--hl))}
+[data-ui=summit] .bars .b.today i{box-shadow:0 0 16px var(--halo)}[data-ui=summit] .bars .b.zero i{background:var(--line)}
+[data-ui=summit] :is(.pbar b,.lbar b,.ruler b,.pf-xp .bar i){background:var(--hl)}
+[data-ui=summit] .now-t{font:400 46px/1 var(--display)}
+
+/* ---------- overlays ---------- */
+[data-ui=summit] .scrim{background:rgba(14,4,22,.6);backdrop-filter:blur(6px)}
+[data-ui=summit] .modal{border:1px solid var(--rim2);border-radius:26px;box-shadow:0 0 44px var(--halo),var(--shadow)}
+[data-ui=summit] :is(.pop,.wl-pop,.gtip){border:1px solid var(--rim2);border-radius:20px;box-shadow:0 0 30px var(--halo),var(--shadow)}
+[data-ui=summit] .toast{border:1px solid var(--rim2);border-radius:18px;box-shadow:0 0 24px var(--halo)}[data-ui=summit] .toast.bad{border-color:var(--bad)}
+[data-ui=summit] .toasts{bottom:96px}
+[data-ui=summit] .pal-l button.on{box-shadow:inset 0 0 0 1px var(--rim2)}
+[data-ui=summit] .nsub{background:var(--bg)}
+[data-ui=summit] :is(.ns-top,.ns-side,.ns-ai){border-color:var(--rim)}
+[data-ui=summit] :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+@keyframes halo{50%{box-shadow:inset 0 0 0 1px var(--rim2),0 0 26px var(--halo),0 0 4px var(--hl)}}
+@keyframes breathe2{50%{opacity:1}}
+@media (max-width:1100px){[data-ui=summit] #app .me .grow{display:none}[data-ui=summit] #app .me{padding:4px}[data-ui=summit] #app .nav{padding:8px 9px}}
+@media (max-width:1024px){[data-ui=summit] #app .logo .lbl{display:none}}
+
+/* ---------- colours: Default is the plum dusk above; Ink is midnight, Paper and Rose are daylight ---------- */
+:root[data-ui=summit][data-theme=dark]{--bg:#0e0c1d;--panel:#171429;--panel2:#211d39;--line:#3b3566;--text:#efecff;--muted:#aba4d4;--accent:#c9bcff;--hl:#c9bcff;--on-hl:#16122b;
+  --rim:rgba(201,188,255,.42);--rim2:rgba(214,204,255,.85);--halo:rgba(170,150,255,.28);--sky:radial-gradient(ellipse 90% 60% at 50% -12%,#2c2760,transparent 70%),linear-gradient(180deg,#1a1633,#0e0c1d 50%,#08070f);
+  --fx:#f6f4ff #c9bcff #6d5fd0;--tb-bg:#0b0a17;--tb-line:#211d39}
+:root[data-ui=summit][data-theme=light]{color-scheme:light;--bg:#f5efe8;--panel:#fffdf9;--panel2:#efe6f1;--line:#dccde6;--text:#2a1236;--muted:#6a5579;
+  --accent:#7a3cb6;--hl:#7a3cb6;--on-hl:#fff;--shade:#dccde6;--good:#1b7a48;--bad:#c62848;--fire:#b8541a;--info:#3c5cc9;
+  --rim:rgba(122,60,182,.32);--rim2:rgba(122,60,182,.68);--halo:rgba(160,100,220,.18);--glass:color-mix(in srgb,var(--panel) 80%,transparent);
+  --sky:radial-gradient(ellipse 90% 60% at 50% -12%,#e8d3f3,transparent 70%),linear-gradient(180deg,#f1e6f3,#f5efe8 50%,#f7f1ea);--shadow:0 20px 44px rgba(80,40,110,.14);
+  --fx:#ffffff #e6cdfa #c39be8;--fxa:.7;--tb-bg:#ebdff0;--tb-line:#dccde6}
+:root[data-ui=summit][data-theme=rose]{color-scheme:light;--bg:#fbe5ee;--panel:#fff6f9;--panel2:#fbdde8;--line:#efc2d3;--text:#4a1a2b;--muted:#8a5266;
+  --accent:#c2245d;--hl:#c2245d;--on-hl:#fff;--shade:#efc2d3;--good:#1b7a48;--bad:#b3261e;--fire:#b8541a;--info:#8c3fb8;--ink:#3b1626;
+  --rim:rgba(194,36,93,.3);--rim2:rgba(194,36,93,.62);--halo:rgba(236,95,147,.2);--glass:color-mix(in srgb,var(--panel) 80%,transparent);
+  --sky:radial-gradient(ellipse 90% 60% at 50% -12%,#f6c3d6,transparent 70%),linear-gradient(180deg,#f8d6e3,#fbe5ee 50%,#fdeef3);--shadow:0 20px 44px rgba(160,50,90,.16);
+  --fx:#ffffff #ffc3d8 #ec7aa5;--fxa:.7;--tb-bg:#f6d6e2;--tb-line:#efc2d3}
+:root[data-ui=summit]:is([data-theme=light],[data-theme=rose]) .hero::before{background:radial-gradient(circle at calc(100% - 110px) 50%,#fff 0,color-mix(in srgb,var(--hl) 30%,#fff) 40px,color-mix(in srgb,var(--hl) 55%,#fff) 74px,color-mix(in srgb,var(--hl) 22%,transparent) 100px,transparent 190px)}
+:root[data-ui=summit]:is([data-theme=light],[data-theme=rose]) .unit{background:linear-gradient(120deg,var(--hl),color-mix(in srgb,var(--hl) 70%,#000))}
+/* Default is dark here, so note covers and deck cards take app.css's dark treatment too */
+[data-ui=summit][data-theme=default] .cov.def .c0{fill:hsl(var(--h) 32% 24%)}[data-ui=summit][data-theme=default] .cov.def .c1{stroke:hsl(var(--h) 60% 75% / .3)}[data-ui=summit][data-theme=default] .cov.def .ci{fill:hsl(var(--h) 60% 80% / .2)}
+[data-ui=summit][data-theme=default] .dk-stack i{background:hsl(var(--h) 32% 28%);border-color:hsl(var(--h) 50% 62%);color:hsl(var(--h) 60% 86%)}

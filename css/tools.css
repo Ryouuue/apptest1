@@ -1,0 +1,10 @@
+/* PDF export (browser fallback): the hidden print copy */
+.pdf-frame{position:fixed;right:0;bottom:0;width:0;height:0;border:0}
+/* Notes assistant: "Explain it back" */
+.fy-in{min-height:140px;resize:vertical}
+/* Big Archive: "Copy from Notes" picker */
+.bn-pick{display:flex;flex-direction:column;gap:6px;max-height:min(50vh,420px);overflow:auto;margin-top:12px;padding:2px}
+.bn-row{display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel2);color:var(--text);font:inherit;cursor:pointer}
+.bn-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bn-row small{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bn-row:hover,.bn-row:focus-visible{border-color:var(--accent)}
